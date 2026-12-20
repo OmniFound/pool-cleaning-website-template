@@ -511,7 +511,9 @@ a:hover { text-decoration-thickness: 2px; }
 .compare--full { gap: var(--seam); }
 .compare--full, .compare--full.is-ready, .compare--full .compare__pane { border-radius: 0; }
 .compare--full .compare__pane { height: var(--compare-h, clamp(26rem, 80vh, 58rem)); }
-.compare--full .compare__pane img { aspect-ratio: auto; }
+/* The photo fills its frame at every width: cropped at the bottom on a wide screen, at the sides on a phone. */
+.compare--full .compare__pane picture { display: block; height: 100%; }
+.compare--full .compare__pane img { aspect-ratio: auto; object-position: 50% 0; }
 .compare--full .compare__tag {
   top: clamp(1rem, 0.5rem + 2vw, 2.25rem); left: var(--gutter);
   min-height: 3.1rem; padding: 0.4rem 1.3rem;
