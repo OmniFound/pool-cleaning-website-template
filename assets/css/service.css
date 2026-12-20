@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Service page (weekly pool service). Loads after site.css, and holds only
+   what this page needs: where each block sits in each band, at each width.
+   The parts themselves (hero, plan picker, quotes, questions, form, facts,
+   ticks, price table) come from site.css.
+
+   1. First screen   2. Every visit   3. The text   4. Plans and prices
+   5. Promises   6. Not included   7. Signs   8. Service days
+   9. Recent jobs   10. Reviews   11. Questions   12. Quote
+   13. Middle screens   14. Phones
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+/*
+  The photo fills the screen under the header, as the water does on the home page, a little
+  shorter so the next band shows. The technician stands on the left of the photo, so the card
+  sits at the lower right and he stays in view beside it.
+*/
+.svc-hero { min-height: max(36rem, calc(94svh - var(--header-h))); }
+.svc-hero .hero__poster img { object-position: 30% 4%; }
+.svc-hero .hero__body { grid-template-columns: minmax(0, 1fr) minmax(0, 43rem); }
+.svc-hero .hero__card { grid-column: 2; gap: 1.05rem; }
+.hero__card .breadcrumb { margin-bottom: -0.1rem; color: var(--navy-soft); }
+
+/* Both prices on the first screen: two figures side by side, with a rule between them. */
+.svc-prices { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 0 1.6rem; padding: 0.15rem 0 0.2rem; }
+.svc-prices > div { display: grid; gap: 0.1rem; }
+.svc-prices > div + div { padding-left: 1.6rem; border-left: 1px solid var(--line-strong); }
+.svc-prices dt { font-size: 0.92rem; font-weight: 600; color: var(--navy-soft); }
+.svc-prices dd { font-family: var(--font-head); font-size: 1.15rem; font-weight: 500; line-height: 1.1; }
+.svc-prices strong { font-size: clamp(1.9rem, 1.5rem + 1vw, 2.5rem); font-weight: 650; letter-spacing: -0.03em; color: var(--pool); }
+
+/* 2. Every visit ---------------------------------------------------------- */
+
+/*
+  The six steps as one row of photos edge to edge, with a 4px seam, each step's words under its
+  photo. The number sits on the photo in a small white disc. The last step, the text you get, is
+  the pool-blue one, as the first card of the services rail is on the home page.
+*/
+.visit__steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--seam); counter-reset: visit; }
+.visit__step { position: relative; display: flex; flex-direction: column; background: var(--aqua); counter-increment: visit; }
+.visit__step::before {
+  content: counter(visit);
+  position: absolute; z-index: 1; top: 1rem; left: 1rem;
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem;
+  border-radius: 50%; background: var(--white);
+  font-family: var(--font-head); font-size: 1.2rem; font-weight: 650; line-height: 1;
+}
+.visit__photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--photo); }
+.visit__photo img { width: 100%; height: 100%; object-fit: cover; }
+.visit__text { flex: 1; display: grid; align-content: start; gap: 0.45rem; padding: 1.25rem 1.25rem 1.6rem; }
+.visit__text p { font-size: 0.98rem; line-height: 1.5; color: var(--navy-soft); }
+.visit__step:first-child .visit__text { padding-left: max(1.25rem, var(--gutter)); }
+.visit__step:first-child::before { left: max(1rem, var(--gutter)); }
+.visit__step:last-child { background: var(--pool); color: var(--white); }
+.visit__step:last-child::before { color: var(--navy); }
+.visit__step:last-child .visit__text p { color: var(--on-pool-soft); }
+.visit__chem { max-width: calc(var(--measure) + var(--gutter) * 2); margin-top: clamp(1.75rem, 1.4rem + 1vw, 2.5rem); color: var(--navy-soft); }
+.visit__chem strong { color: var(--navy); }
+
+/* 3. The text you get ----------------------------------------------------- */
+
+/* The words on the left, inside the gutter; the photo runs off the right edge of the screen. */
+.report__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; }
+.report__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.15rem; padding-block: 0.25rem; }
+.report__text .lead { max-width: 36em; color: var(--navy-soft); }
+.report__photo { position: relative; display: flex; }
+.report__photo picture { flex: 1; }
+.report__photo img { min-height: 30rem; }
+.report__caption {
+  position: absolute; left: clamp(1rem, 2vw, 1.75rem); bottom: clamp(1rem, 2vw, 1.75rem); right: var(--gutter);
+  max-width: 22rem; padding: 0.85rem 1.05rem;
+  border-radius: var(--r-small); background: var(--white);
+  font-size: 0.93rem; line-height: 1.45;
+}
+
+/* The message itself, as words set large: no picture of a phone. */
+.report__msg { width: 100%; max-width: 36rem; margin: 0.2rem 0; padding: 0.25rem 0 0.25rem 1.3rem; border-left: 4px solid var(--water); }
+.report__msg p { font-family: var(--font-head); font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2.05rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.015em; }
+.report__msg footer { margin-top: 0.5rem; font-size: 0.92rem; color: var(--navy-soft); }
+.report__sub { margin-top: 0.8rem; }
+
+/* Each reading: its name on the left, what we aim for and why on the right. */
+.readings { width: 100%; max-width: 44rem; }
+.readings > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.2rem 1.25rem; padding: 0.8rem 0; border-top: 1px solid var(--line-strong); }
+.readings > div:last-child { border-bottom: 1px solid var(--line-strong); }
+.readings dt { font-family: var(--font-head); font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+.readings dd { color: var(--navy-soft); line-height: 1.5; }
+.readings strong { color: var(--navy); font-weight: 650; }
+
+/* 4. Plans and prices ----------------------------------------------------- */
+
+/*
+  The two choices across the top, then the large live price under the plans and the table of
+  all six prices under the sizes. The table cell that matches your choice lights up through CSS
+  alone (:has), so the table answers "what would mine cost" even without the script.
+*/
+.svc-plans { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem) clamp(2rem, 4vw, 4.5rem); }
+.svc-plans__plan { grid-column: 1; grid-row: 1; }
+.svc-plans__size { grid-column: 2; grid-row: 1; }
+.svc-plans__total { grid-column: 1; grid-row: 2; flex-direction: column; align-items: flex-start; }
+.svc-plans__table { grid-column: 2; grid-row: 2; }
+.svc-plans .plan-options { height: 100%; }
+
+.price-grid { width: 100%; font-variant-numeric: tabular-nums; }
+.price-grid caption { padding-bottom: 0.8rem; font-family: var(--font-head); font-size: 1.18rem; font-weight: 600; line-height: 1.2; text-align: left; }
+.price-grid th, .price-grid td { padding: 0.85rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.price-grid th:first-child { padding-left: 0; }
+.price-grid thead th { padding-top: 0.3rem; border-bottom-color: var(--line-strong); font-size: 0.9rem; font-weight: 600; color: var(--navy-soft); }
+.price-grid thead th + th, .price-grid td { text-align: right; }
+.price-grid tbody th { font-weight: 500; line-height: 1.3; }
+.price-grid td { font-family: var(--font-head); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; }
+.svc-plans__small { margin-top: 1rem; font-size: 0.92rem; color: var(--navy-soft); }
+
+.svc-plans:has(#plan-full:checked):has(#size-small:checked) [data-cell="full-small"],
+.svc-plans:has(#plan-full:checked):has(#size-mid:checked) [data-cell="full-mid"],
+.svc-plans:has(#plan-full:checked):has(#size-large:checked) [data-cell="full-large"],
+.svc-plans:has(#plan-chemical:checked):has(#size-small:checked) [data-cell="chemical-small"],
+.svc-plans:has(#plan-chemical:checked):has(#size-mid:checked) [data-cell="chemical-mid"],
+.svc-plans:has(#plan-chemical:checked):has(#size-large:checked) [data-cell="chemical-large"] {
+  background: var(--aqua-deep); box-shadow: inset 0 0 0 2px var(--navy);
+}
+
+/* 5. The 48-hour promise and no contract ---------------------------------- */
+
+/* The promise is the big moment: the number set large in pool blue, then the heading and the edges of the promise. */
+.promise__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--gap) clamp(2rem, 6vw, 7rem); }
+.promise__main { display: flex; flex-direction: column; align-items: flex-start; gap: 1.15rem; }
+.promise__figure { display: flex; align-items: baseline; gap: 0.7rem; font-family: var(--font-head); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.4rem); font-weight: 600; letter-spacing: -0.02em; color: var(--pool); }
+.promise__figure .display { font-size: clamp(6rem, 3.5rem + 9vw, 12rem); }
+.promise__main .h2 { max-width: 18em; }
+.promise__main .lead { max-width: 36em; color: var(--navy-soft); }
+.promise__ticks { max-width: 40em; color: var(--navy-soft); }
+.promise__contract { display: flex; flex-direction: column; gap: 0.8rem; }
+.promise__contract > p { color: var(--navy-soft); }
+.promise__facts { margin-top: 0.4rem; }
+.promise__facts > div:first-child { padding-top: 0.7rem; border-top: 1px solid var(--line); }
+
+/* 6. Not included --------------------------------------------------------- */
+
+.extras__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+.extras__grid .bleed__photo img { min-height: 32rem; object-position: 62% 50%; }
+.extras__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.15rem; padding-block: 0.25rem; }
+.extras__lead { max-width: 40em; color: var(--navy-soft); }
+.extras__card { width: 100%; max-width: 46rem; }
+.extras__card .price-table a { font-weight: 650; }
+.extras__card .price-table tbody tr:last-child > * { border-bottom: 0; padding-bottom: 0.2rem; }
+
+/* 7. Signs ---------------------------------------------------------------- */
+
+.signs__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; }
+.signs__photo img { min-height: 30rem; object-position: 50% 30%; }
+.signs__text { display: flex; flex-direction: column; gap: 1.1rem; padding-block: 0.25rem; }
+.signs__lead { max-width: 36em; color: var(--navy-soft); }
+.signs__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); margin-top: 0.5rem; }
+.signs__list li { display: grid; align-content: start; gap: 0.4rem; padding: 1.1rem 0 1.3rem; border-top: 1px solid var(--line-strong); }
+.signs__list li:last-child { grid-column: 1 / -1; }
+.signs__list p { max-width: 36em; color: var(--navy-soft); }
+
+/* 8. Service days --------------------------------------------------------- */
+
+/* The trucks at dawn, edge to edge, with the heading card stepping up over their lower edge. */
+.days-band__photo { height: clamp(16rem, 8rem + 26vw, 34rem); overflow: hidden; background: var(--photo); }
+.days-band__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.days-band__card { position: relative; z-index: 2; display: grid; gap: 0.9rem; max-width: 42rem; margin-top: calc(var(--band) * -1 - clamp(5rem, 3rem + 6vw, 9rem)); }
+.days-band__card p { color: var(--navy-soft); }
+
+/* The week as six columns, each led by a pool-blue rule. Every town is a link to its own page. */
+.days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem var(--gap); margin-top: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); }
+.day { padding-top: 1rem; border-top: 4px solid var(--pool); }
+.day__name { margin-bottom: 0.8rem; font-family: var(--font-head); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; }
+.day ul { display: grid; gap: 0.85rem; }
+.day li { display: grid; gap: 0.1rem; line-height: 1.35; }
+.day a, .day__plain { font-weight: 650; }
+.day a { text-decoration-color: var(--line-strong); }
+.day li > span:last-child { font-size: 0.94rem; color: var(--navy-soft); }
+.days-band__note { max-width: 46em; margin-top: clamp(1.75rem, 1.4rem + 1vw, 2.5rem); color: var(--navy-soft); }
+.days-band__note a { color: var(--navy); font-weight: 600; }
+
+/* 9. Recent jobs ---------------------------------------------------------- */
+
+/* Four jobs edge to edge in white on the aqua band, each with its month, place, story and plan. */
+.jobs__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--seam); }
+.job { display: flex; flex-direction: column; gap: 0.55rem; padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem) clamp(1.25rem, 1rem + 1vw, 2rem); background: var(--white); }
+.job:first-child { padding-left: var(--gutter); }
+.job:last-child { padding-right: var(--gutter); }
+.job__when { font-family: var(--font-head); font-size: 1.02rem; font-weight: 650; color: var(--pool); }
+.job__where { font-size: 0.95rem; font-weight: 650; }
+.job p:not(.job__when, .job__where, .job__plan) { color: var(--navy-soft); line-height: 1.55; }
+.job__plan { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 0.95rem; font-weight: 650; }
+
+/* 10. Reviews ------------------------------------------------------------- */
+
+/* One review set large in pool blue, two beside it, edge to edge with a seam. */
+.svc-reviews__more { margin-top: 1rem; }
+.svc-reviews .band__head .stars { vertical-align: -0.1em; margin-right: 0.3rem; }
+.svc-reviews__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--seam); }
+.svc-reviews__lead { grid-row: 1 / 3; justify-content: flex-end; padding: clamp(2rem, 1.5rem + 2vw, 3.5rem) clamp(1.5rem, 4vw, 4rem) clamp(2rem, 1.5rem + 2vw, 3.5rem) var(--gutter); }
+.svc-reviews__lead { justify-content: center; gap: 1.4rem; }
+.svc-reviews__lead .quote__who { margin-top: 0; }
+.svc-reviews__lead blockquote p { font-size: clamp(1.45rem, 1.1rem + 1.25vw, 2.2rem); line-height: 1.3; }
+.svc-reviews__grid .quote:not(.svc-reviews__lead) { padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem) var(--gutter) clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem) clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem); }
+
+/* 11. Questions ----------------------------------------------------------- */
+
+.svc-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: var(--gap) clamp(2.5rem, 7vw, 8rem); }
+.svc-faq__head { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+.svc-faq__head > p:not(:last-child) { color: var(--on-pool-soft); }
+.svc-faq__head a:not(.button) { color: var(--white); font-weight: 600; }
+
+/* 12. Quote --------------------------------------------------------------- */
+
+.svc-quote__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: var(--gap) clamp(2rem, 5vw, 6rem); }
+.svc-quote__lead { max-width: 40em; margin: 1rem 0 2rem; color: var(--navy-soft); }
+.svc-quote__side { display: flex; flex-direction: column; gap: 1.2rem; padding-top: clamp(0rem, 4vw, 4.6rem); }
+
+/* What happens after you send the form: a real sequence, so it is numbered. */
+.next { display: grid; gap: 0; counter-reset: next; }
+.next li { position: relative; padding: 0.95rem 0 0.95rem 3.1rem; border-top: 1px solid var(--line); counter-increment: next; color: var(--navy-soft); line-height: 1.5; }
+.next li:last-child { border-bottom: 1px solid var(--line); }
+.next li::before {
+  content: counter(next);
+  position: absolute; left: 0; top: 0.85rem;
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem;
+  border-radius: 50%; background: var(--aqua-deep); color: var(--navy);
+  font-family: var(--font-head); font-size: 1rem; font-weight: 650;
+}
+.next strong { color: var(--navy); }
+.svc-quote__contact { margin-top: 0.6rem; }
+
+/* 13. Middle screens ------------------------------------------------------ */
+
+@media (max-width: 1199px) {
+  .visit__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .visit__step:nth-child(3n + 1) .visit__text { padding-left: max(1.25rem, var(--gutter)); }
+  .visit__step:nth-child(3n + 1)::before { left: max(1rem, var(--gutter)); }
+  .visit__step:last-child { background: var(--pool); }
+  .visit__photo { aspect-ratio: 3 / 2; }
+
+  .days { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+
+  .jobs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job:nth-child(odd) { padding-left: var(--gutter); }
+  .job:nth-child(even) { padding-right: var(--gutter); }
+  .job:first-child { padding-right: clamp(1.25rem, 1rem + 1vw, 2rem); }
+  .job:last-child { padding-left: clamp(1.25rem, 1rem + 1vw, 2rem); }
+}
+
+/* Below 1100px the header and the hero card follow site.css: the card keeps to the right. */
+@media (max-width: 1099px) {
+  .svc-hero .hero__body { grid-template-columns: minmax(0, 1fr); }
+  .svc-hero .hero__card { grid-column: 1; justify-self: end; max-width: 40rem; }
+  .svc-hero .hero__poster img { object-position: 22% 28%; }
+}
+
+/* Below 1200px the two choices take the full width, one above the other, so no option is squeezed. */
+@media (max-width: 1199px) {
+  .svc-plans { grid-template-columns: minmax(0, 1fr); }
+  .svc-plans__plan, .svc-plans__size, .svc-plans__total, .svc-plans__table { grid-column: 1; grid-row: auto; }
+  .svc-plans__total { flex-direction: row; align-items: flex-end; }
+}
+
+@media (max-width: 999px) {
+
+  .report__grid, .extras__grid, .signs__grid { grid-template-columns: minmax(0, 1fr); }
+  .report__photo img { min-height: 0; aspect-ratio: 3 / 2; }
+  .report__text, .signs__text { padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .extras__grid .bleed__photo img { min-height: 0; aspect-ratio: 16 / 9; }
+  .signs__grid .signs__photo { order: -1; }
+  .signs__photo img { min-height: 0; aspect-ratio: 4 / 3; object-position: 50% 25%; }
+
+  .promise__grid { grid-template-columns: minmax(0, 1fr); }
+  .promise__contract { max-width: 40rem; }
+
+  .svc-reviews__grid { grid-template-columns: minmax(0, 1fr); }
+  .svc-reviews__lead { grid-row: auto; padding-right: var(--gutter); }
+  .svc-reviews__grid .quote:not(.svc-reviews__lead) { padding-left: var(--gutter); }
+
+  .svc-faq { grid-template-columns: minmax(0, 1fr); }
+
+  .svc-quote__grid { grid-template-columns: minmax(0, 1fr); }
+  .svc-quote__side { padding-top: 0.5rem; }
+}
+
+/* 14. Phones -------------------------------------------------------------- */
+
+@media (max-width: 699px) {
+  /* The card fills the width at the foot of the photo; the technician stays in view above it. */
+  .svc-hero { justify-content: flex-end; }
+  .svc-hero .hero__body { height: auto; }
+  .svc-hero .hero__card { justify-self: stretch; gap: 0.85rem; }
+  .svc-hero .hero__poster img { object-position: 24% 20%; }
+  .svc-prices { gap: 0 1.1rem; }
+  .svc-prices > div + div { padding-left: 1.1rem; }
+
+  /* Each step becomes a row: a square photo on the left, the words on the right. */
+  .visit__steps { grid-template-columns: minmax(0, 1fr); }
+  .visit__step { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: stretch; }
+  .visit__step::before, .visit__step:first-child::before, .visit__step:nth-child(3n + 1)::before { top: 0.6rem; left: 0.6rem; width: 2.1rem; height: 2.1rem; font-size: 1rem; }
+  .visit__photo { aspect-ratio: auto; min-height: 9.5rem; }
+  .visit__text, .visit__step:first-child .visit__text, .visit__step:nth-child(3n + 1) .visit__text { padding: 1rem var(--gutter) 1.15rem 1rem; }
+  .visit__text .h3 { font-size: 1.1rem; }
+  .visit__text p { font-size: 0.95rem; }
+
+  .readings > div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  .report__caption { position: static; max-width: none; margin: 0; border-radius: 0; background: var(--aqua-deep); }
+  .report__photo { flex-direction: column; }
+
+  .svc-plans__total { flex-direction: column; align-items: flex-start; }
+  .price-grid th, .price-grid td { padding-inline: 0.5rem; }
+  .price-grid tbody th { font-size: 0.95rem; }
+
+  .signs__list { grid-template-columns: minmax(0, 1fr); }
+
+  .days { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .day { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.95rem 0 1.05rem; border-top-width: 3px; }
+  .day__name { margin: 0; font-size: 1.2rem; }
+  .days-band__card { margin-top: calc(var(--band) * -1 - 4rem); }
+
+  .jobs__list { grid-template-columns: minmax(0, 1fr); }
+  .job, .job:first-child, .job:last-child, .job:nth-child(odd), .job:nth-child(even) { padding: 1.5rem var(--gutter); }
+
+  .svc-reviews__lead, .svc-reviews__grid .quote:not(.svc-reviews__lead) { padding: 1.75rem var(--gutter); }
+}

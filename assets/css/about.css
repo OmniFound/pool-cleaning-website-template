@@ -1,0 +1,239 @@
+/* ==========================================================================
+   About page. Loads after site.css, and holds only what this page needs.
+   The parts it shares with the home page (header, cards, chips, the proof
+   chips, the wave, the rippling light, the map labels, ticks, footer and
+   the phone bar) are all in site.css.
+
+   1. First screen     the trucks edge to edge, the card on the water line
+   2. Why Marco started Saltline, and the dates
+   3. At a glance
+   4. Fourteen routes  the drawn route map
+   5. The team and how they are trained
+   6. The trucks
+   7. If we miss a visit
+   8. Insurance and promises
+   9. Closing
+   10. Middle screens   11. Phones
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+/*
+  The photo runs edge to edge under the header. The heading card sits across the wave at its foot,
+  half on the photo and half on the pool-blue band below, so the trucks stay in view.
+  The proof chips sit at the lower right of the photo, as on the home page.
+*/
+.about-hero { position: relative; background: var(--pool); }
+.about-hero__photo { position: relative; height: clamp(27rem, 74vh, 48rem); overflow: hidden; background: var(--photo); }
+.about-hero__photo picture, .about-hero__photo img { width: 100%; height: 100%; }
+.about-hero__photo img { object-fit: cover; object-position: 50% 64%; }
+.about-hero__proof { position: absolute; z-index: 3; right: var(--gutter); bottom: calc(var(--wave-h) + clamp(1.25rem, 0.8rem + 1.5vw, 2.5rem)); }
+.about-hero__body { position: relative; z-index: 3; margin-top: calc(clamp(11rem, 7rem + 10vw, 17rem) * -1); padding-inline: var(--gutter); }
+.about-hero__card { max-width: 46rem; }
+
+/* 2. Why Marco started Saltline ------------------------------------------- */
+
+.founder { padding-top: clamp(3.5rem, 2.5rem + 3vw, 6rem); }
+.founder__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 2.5rem clamp(2.5rem, 6vw, 7rem); }
+.founder__story { display: grid; gap: 1.1rem; max-width: var(--measure); margin-top: 1.5rem; color: var(--on-pool-soft); }
+.founder__story .lead { color: var(--white); }
+
+/* Marco's own words, set large, with his initials in a drawn disc. There is no photo of his face. */
+.founder__quote { display: grid; gap: 1.6rem; padding-left: clamp(1.25rem, 2vw, 2rem); border-left: 3px solid var(--aqua-deep); }
+.founder__quote blockquote { quotes: "\201C" "\201D"; }
+.founder__quote blockquote p::before { content: open-quote; }
+.founder__quote blockquote p::after { content: close-quote; }
+.founder__quote blockquote p {
+  font-family: var(--font-head); font-weight: 500;
+  font-size: clamp(1.35rem, 1.1rem + 0.95vw, 2.05rem); line-height: 1.3; letter-spacing: -0.015em;
+}
+.founder__sign { display: flex; align-items: center; gap: 0.85rem; line-height: 1.35; color: var(--on-pool-soft); }
+.founder__sign strong { color: var(--white); }
+.founder__mono {
+  display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem;
+  border-radius: 50%; background: var(--white); color: var(--pool);
+  font-family: var(--font-head); font-size: 1.05rem; font-weight: 650; letter-spacing: 0.02em;
+}
+
+/* The dates in a row along a line, like a water line with a marker for each year. */
+.timeline {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem var(--gap);
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+}
+.timeline li { position: relative; display: grid; align-content: start; gap: 0.4rem; padding-top: 1.5rem; border-top: 2px solid var(--line-on-pool); }
+.timeline li::before { content: ""; position: absolute; top: -0.5rem; left: 0; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--aqua-deep); box-shadow: 0 0 0 4px var(--pool); }
+.timeline time { font-family: var(--font-head); font-size: clamp(1.6rem, 1.3rem + 1vw, 2.3rem); font-weight: 650; line-height: 1; letter-spacing: -0.03em; }
+.timeline p { max-width: 22em; color: var(--on-pool-soft); line-height: 1.5; }
+
+/* 3. At a glance ---------------------------------------------------------- */
+
+.glance__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--seam); }
+.glance__list > div { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem 1.35rem 1.4rem; background: var(--aqua); }
+.glance__list dt { font-size: 0.92rem; color: var(--navy-soft); }
+.glance__list dd { font-family: var(--font-head); font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+
+/* 4. Fourteen routes ------------------------------------------------------ */
+
+.routes__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 2.5rem clamp(2rem, 5vw, 6rem); }
+.routes__text { display: flex; flex-direction: column; gap: 1.1rem; }
+.routes__text > p:not(.lead) { max-width: 40em; color: var(--navy-soft); }
+
+.routes__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0.6rem; border-top: 1px solid var(--line-strong); }
+.routes__nums > div { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1rem 0 0; }
+.routes__nums > div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+.routes__nums dt { font-family: var(--font-head); font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.8rem); font-weight: 650; line-height: 1; letter-spacing: -0.035em; color: var(--pool); white-space: nowrap; }
+.routes__nums dd { font-size: 0.95rem; line-height: 1.4; color: var(--navy-soft); }
+
+.routes__review { margin-top: 0.8rem; padding: 1.2rem 1.35rem; border-radius: var(--r-small); background: var(--white); }
+.routes__review blockquote { quotes: "\201C" "\201D"; }
+.routes__review blockquote p::before { content: open-quote; }
+.routes__review blockquote p::after { content: close-quote; }
+.routes__review blockquote p { font-family: var(--font-head); font-size: 1.15rem; font-weight: 500; line-height: 1.4; }
+.routes__review figcaption { margin-top: 0.5rem; font-size: 0.92rem; font-weight: 600; color: var(--navy-soft); }
+
+/* The map: 14 patches in white on the aqua band, route 1 in pool blue with its stops in white. */
+.routes__map { display: grid; gap: 1rem; justify-items: center; }
+.routes__svg { width: 100%; max-width: 44rem; }
+.routes__disc { fill: var(--white); }
+.routes__patch { fill: var(--white); stroke: var(--aqua-deep); stroke-width: 3; stroke-linejoin: round; }
+.routes__patch--on { fill: var(--pool); stroke: var(--pool); }
+.routes__edge { fill: none; stroke: var(--water); stroke-width: 2.5; }
+.routes__num text { font-family: var(--font-head); font-size: 17px; font-weight: 600; fill: var(--navy-soft); text-anchor: middle; paint-order: normal; stroke: none; }
+.routes__trace { fill: none; stroke: var(--white); stroke-width: 2.4; stroke-dasharray: 1 6.5; stroke-linecap: round; stroke-linejoin: round; }
+.routes__stops circle { fill: var(--white); stroke: var(--navy); stroke-width: 2; }
+.map .routes__label { font-family: var(--font-head); font-size: 20px; font-weight: 650; fill: var(--pool); }
+.routes__key { display: flex; align-items: flex-start; gap: 0.7rem; max-width: 36rem; font-size: 0.95rem; line-height: 1.45; color: var(--navy-soft); }
+.routes__key strong { color: var(--navy); }
+.routes__swatch { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; border-radius: 4px; background: var(--pool); }
+
+/* 5. The team ------------------------------------------------------------- */
+
+/* The words on the left inside the gutter; two photos on the right run to the screen edge with a seam. */
+.team__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: stretch; gap: 2.5rem clamp(2rem, 5vw, 6rem); padding-left: var(--gutter); }
+.team__text { display: flex; flex-direction: column; gap: 1.1rem; }
+.team__text > p:not(.lead) { max-width: 40em; color: var(--navy-soft); }
+.team__subhead { margin-top: 1rem; }
+
+.training { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 2.5rem); }
+.training li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; padding: 1.2rem 0 1.3rem; border-top: 1px solid var(--line-strong); }
+.training h4 { font-family: var(--font-head); font-size: 1.12rem; font-weight: 600; line-height: 1.25; }
+.training li > p:last-child { color: var(--navy-soft); line-height: 1.5; }
+.training .chip { margin-bottom: 0.15rem; }
+
+.team__photos { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: var(--seam); min-height: 34rem; }
+.team__photo { overflow: hidden; background: var(--photo); }
+.team__photo img { width: 100%; height: 100%; object-fit: cover; }
+.team__photo--tall img { object-position: 50% 40%; }
+.team__photo--wide img { object-position: 24% 50%; }
+
+/* 6. The trucks ----------------------------------------------------------- */
+
+/* The truck edge to edge; the card overlaps its lower right corner and hangs below it. */
+.trucks { position: relative; padding-bottom: clamp(2rem, 1.2rem + 2vw, 3.25rem); }
+.trucks__photo { height: clamp(24rem, 72vh, 46rem); overflow: hidden; background: var(--photo); }
+.trucks__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.trucks__card {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
+  width: min(33rem, calc(100% - var(--gutter) * 2));
+  margin: calc(clamp(16rem, 38vh, 25rem) * -1) var(--gutter) 0 auto;
+}
+.trucks__card > p { color: var(--navy-soft); }
+.trucks__list { width: 100%; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+/* 7. If we miss a visit --------------------------------------------------- */
+
+.missed__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); }
+.missed__list li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 1.5rem 0 2rem; border-top: 1px solid var(--line-on-pool); }
+.missed__list li > p:not(.chip) { max-width: 30em; color: var(--on-pool-soft); }
+.missed__list .chip { margin-top: auto; background: var(--white); color: var(--navy); }
+
+/* 8. Insurance and promises ----------------------------------------------- */
+
+/* Four promises edge to edge with a seam, the first on pool blue. */
+.promises { padding-bottom: 0; }
+.promises__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--seam); }
+.promises__item { display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.75rem, 1.2rem + 2vw, 3rem) clamp(1.25rem, 2vw, 2.25rem) clamp(2rem, 1.5rem + 2vw, 3.25rem); background: var(--aqua); }
+.promises__item:first-child { padding-left: var(--gutter); }
+.promises__item:last-child { padding-right: var(--gutter); }
+.promises__item > p:last-child { color: var(--navy-soft); }
+.promises__word { margin-bottom: 0.4rem; font-family: var(--font-head); font-size: clamp(1.9rem, 1.4rem + 1.6vw, 3rem); font-weight: 650; line-height: 1; letter-spacing: -0.035em; color: var(--pool); }
+.promises__item--pool { background: var(--pool); color: var(--white); }
+.promises__item--pool .promises__word { color: var(--white); }
+.promises__item--pool > p:last-child { color: var(--on-pool-soft); }
+
+/* 9. Closing -------------------------------------------------------------- */
+
+.closing__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: start; gap: 1.25rem clamp(2rem, 6vw, 6rem); }
+.closing__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; max-width: 36rem; }
+.closing__text > p:first-child { font-size: 1.1em; }
+.closing__call { color: var(--navy-soft); }
+.closing__call a { color: var(--navy); font-weight: 650; }
+
+/* 10. Middle screens ------------------------------------------------------ */
+
+@media (max-width: 1199px) {
+  /* The proof chips move to the top of the photo, clear of the heading card. */
+  .about-hero__proof { top: clamp(1rem, 2vw, 1.5rem); bottom: auto; }
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* The three numbers stack, each beside its words, so they never run into each other. */
+  .routes__nums { grid-template-columns: minmax(0, 1fr); }
+  .routes__nums > div, .routes__nums > div + div { flex-direction: row; align-items: baseline; gap: 0.9rem; padding: 0.8rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .routes__nums dt { min-width: 7.2rem; font-size: clamp(1.7rem, 1.3rem + 1vw, 2.2rem); }
+  .glance__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promises__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promises__item:nth-child(n) { padding-inline: var(--gutter); }
+}
+
+@media (max-width: 999px) {
+  .founder__grid, .routes__grid, .closing__grid { grid-template-columns: minmax(0, 1fr); }
+  .founder__quote { max-width: 40rem; }
+  .routes__map { justify-items: start; }
+  .missed__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .team__grid { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .team__text { padding-inline: var(--gutter); }
+  .team__photos { min-height: 0; height: clamp(20rem, 62vw, 34rem); }
+}
+
+/* 11. Phones -------------------------------------------------------------- */
+
+@media (max-width: 699px) {
+  /* The photo is shorter, the card overlaps it a little, and the heading, the sentence and both buttons clear the phone bar. */
+  .about-hero__photo { height: clamp(14rem, 34vh, 20rem); }
+  .about-hero__proof { display: none; }
+  .about-hero__body { margin-top: -2.75rem; padding-bottom: 0.5rem; }
+  .about-hero .hero__card { gap: 0.9rem; padding: 1.25rem 1.2rem 1.35rem; }
+  .about-hero .hero__lead { font-size: 1em; line-height: 1.5; }
+  .about-hero .actions { width: 100%; gap: 0.5rem; }
+  .about-hero .actions .button { flex: 1 1 auto; min-height: 3.1rem; padding-inline: 1rem; }
+
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 2.5rem var(--gutter) 0; padding-inline: 0; border-left: 2px solid var(--line-on-pool); }
+  .timeline li { grid-template-columns: 4.2rem minmax(0, 1fr); align-items: baseline; gap: 0.75rem; padding: 0 0 1.4rem 1.25rem; border-top: 0; }
+  .timeline li::before { top: 0.35rem; left: -0.55rem; }
+  .timeline time { font-size: 1.5rem; }
+
+  .glance__list { grid-template-columns: minmax(0, 1fr); }
+  .glance__list > div { padding: 1rem 1.1rem 1.1rem; }
+
+  .routes__nums { grid-template-columns: minmax(0, 1fr); }
+  .routes__nums > div, .routes__nums > div + div { flex-direction: row; align-items: baseline; gap: 0.8rem; padding: 0.8rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .routes__nums dt { min-width: 6.4rem; font-size: 1.7rem; }
+  .routes__map { margin-inline: calc(var(--gutter) * -0.5); }
+  .routes__svg .map__town text, .map .routes__label { font-size: 23px; }
+  .routes__svg .map__home text { font-size: 27px; }
+  .routes__num text { font-size: 20px; }
+
+  .training { grid-template-columns: minmax(0, 1fr); }
+  .team__photos { height: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .team__photo { aspect-ratio: 3 / 4; }
+
+  .trucks__photo { height: clamp(16rem, 62vw, 22rem); }
+  .trucks__photo img { object-position: 58% 62%; }
+  .trucks__card { width: auto; margin: -3rem var(--gutter) 0; }
+
+  .missed__list { grid-template-columns: minmax(0, 1fr); }
+  .missed__list li { padding: 1.25rem 0 1.5rem; }
+
+  .promises__list { grid-template-columns: minmax(0, 1fr); }
+}

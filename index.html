@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO: the title leads with the service and the place, then the name of the firm. Under about 60 characters. -->
+  <title>Pool cleaning in Copper Mesa, AZ | Saltline Pool Care</title>
+
+  <!-- SEO: the description says what the firm does, where, since when, the main price and the first step. About 150 characters. -->
+  <meta name="description" content="Weekly pool service in Copper Mesa, AZ, and towns within 15 miles since 2014. Full service $165 a month, chemicals included. No contracts. Free quotes.">
+
+  <!-- SEO: one address for the home page, so links with tracking codes or without the final slash all count as one. -->
+  <link rel="canonical" href="https://saltlinepools.example/">
+
+  <!-- SEO: lets Google and AI answers show the large photo and a full text snippet. -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <!-- Sharing cards for social and messaging apps. The photo shows the work, not just water. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saltline Pool Care">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Pool cleaning in Copper Mesa, AZ | Saltline Pool Care">
+  <meta property="og:description" content="A pool service company in Copper Mesa, Arizona, since 2014. The same technician at your pool every week, a photo text after each visit and no contracts.">
+  <meta property="og:url" content="https://saltlinepools.example/">
+  <meta property="og:image" content="https://saltlinepools.example/assets/img/service-weekly-1536.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="A Saltline technician skimming leaves from a backyard pool in Copper Mesa with a pole net">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- The browser bar takes the white of the header. -->
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23C9EEF3'/%3E%3Ccircle cx='20' cy='12.5' r='5' fill='%23FFFFFF'/%3E%3Cpath d='M0.03 21c3.3 0 5-3.2 10-3.2s6.7 3.2 10 3.2 5-3.2 10-3.2 6.7 3.2 9.94 3.2A20 20 0 0 1 0.03 21z' fill='%231AA7C6'/%3E%3Cpath d='M6.5 28.6c2.3 0 3.4-1.9 6.75-1.9s4.45 1.9 6.75 1.9 3.4-1.9 6.75-1.9 4.45 1.9 6.75 1.9' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Local: every phone number on the page is already a link, so phones are told not to guess at their own. -->
+  <meta name="format-detection" content="telephone=no">
+
+  <!--
+    Speed: the poster photo of the pool is the largest thing on the first screen, so the browser is
+    told to fetch it first, before the fonts and the styles have finished. It is a normal image, so
+    the page paints at once and Google's speed measure (Largest Contentful Paint) counts the photo,
+    not the video. The video itself is not mentioned here: it loads only after the page has loaded.
+  -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/img/hero-poster-768.avif 768w, assets/img/hero-poster-1536.avif 1536w"
+        imagesizes="100vw">
+
+  <!-- Speed: the fonts are files of this site, so no other server is asked. The main two are fetched early. font-display: swap shows the text straight away in a fallback font. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/albert-sans-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+
+  <!--
+    SEO: structured data. The home page is where a local firm describes itself: its name, address,
+    phone, hours, the places it covers, who founded it and what it sells at what price. Every fact
+    matches what is visible on the page, and the name, address and phone are written the same way as
+    on the firm's Google Business Profile. The phone is the same number as on the page, written with
+    the country code that Google asks for in structured data.
+    There is no schema.org type for pool service, so the firm is a LocalBusiness and a
+    HomeAndConstructionBusiness. For a real firm, add the map coordinates (geo) and a sameAs link to
+    the Google Business Profile, and point logo at a real file.
+
+    There is no aggregateRating or review here on purpose. Google does not show review stars for a
+    business that marks up reviews of itself on its own website, so the markup would gain nothing
+    and could be treated as self-serving. The rating and the reviews stay on the page as plain text.
+
+    The water video in the hero is decorative, so it has no VideoObject data. A video with real
+    content, such as a walkthrough of a weekly visit, would get VideoObject data, a transcript and
+    captions. A silent loop filmed over a pool gets none of them.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+        "@id": "https://saltlinepools.example/#business",
+        "name": "Saltline Pool Care",
+        "url": "https://saltlinepools.example/",
+        "image": "https://saltlinepools.example/assets/img/service-weekly-1536.webp",
+        "logo": "https://saltlinepools.example/assets/img/saltline-logo.png",
+        "description": "Saltline Pool Care is a pool service company in Copper Mesa, Arizona, that has cleaned, balanced and repaired pools within about 15 miles of town since 2014, with the same technician at your pool every week.",
+        "telephone": "+1-480-555-0147",
+        "email": "hello@saltlinepools.example",
+        "foundingDate": "2014",
+        "founder": { "@type": "Person", "name": "Marco Reyes" },
+        "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4820 E. Ironwood Drive, Suite 6",
+          "addressLocality": "Copper Mesa",
+          "addressRegion": "AZ",
+          "postalCode": "85399",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Copper Mesa" },
+          { "@type": "City", "name": "Saguaro Heights" },
+          { "@type": "City", "name": "Ironwood Hills" },
+          { "@type": "City", "name": "Palo Verde Ranch" },
+          { "@type": "City", "name": "Desert Wells" },
+          { "@type": "City", "name": "Quail Creek" },
+          { "@type": "City", "name": "Agave Park" },
+          { "@type": "City", "name": "Sunstone" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "07:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:00",
+            "closes": "12:00"
+          }
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Pool services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Weekly pool service", "url": "https://saltlinepools.example/weekly-pool-service" },
+              "priceSpecification": [
+                { "@type": "UnitPriceSpecification", "name": "Weekly full service, pool under 15,000 gallons", "price": 165, "priceCurrency": "USD", "unitCode": "MON", "unitText": "month" },
+                { "@type": "UnitPriceSpecification", "name": "Chemical-only service, pool under 15,000 gallons", "price": 109, "priceCurrency": "USD", "unitCode": "MON", "unitText": "month" }
+              ]
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Green pool cleanup", "url": "https://saltlinepools.example/green-pool-cleanup" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 375, "priceCurrency": "USD" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Filter cleaning", "url": "https://saltlinepools.example/filter-cleaning" },
+              "priceSpecification": { "@type": "PriceSpecification", "price": 135, "priceCurrency": "USD", "description": "Cartridge filter" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Equipment repair", "url": "https://saltlinepools.example/pool-equipment-repair" },
+              "priceSpecification": { "@type": "PriceSpecification", "price": 95, "priceCurrency": "USD", "description": "Diagnosis. Free for customers on a weekly plan." }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Acid wash and drain", "url": "https://saltlinepools.example/acid-wash" },
+              "priceSpecification": { "@type": "PriceSpecification", "minPrice": 450, "priceCurrency": "USD" }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": { "@type": "Service", "name": "Pool inspection for home buyers", "url": "https://saltlinepools.example/pool-inspections" },
+              "priceSpecification": { "@type": "PriceSpecification", "price": 195, "priceCurrency": "USD", "description": "Written report the same day" }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://saltlinepools.example/#website",
+        "name": "Saltline Pool Care",
+        "url": "https://saltlinepools.example/",
+        "inLanguage": "en-US",
+        "publisher": { "@id": "https://saltlinepools.example/#business" }
+      }
+    ]
+  }
+  </script>
+
+  <!--
+    SEO: the same six questions and answers that are visible lower down the page, word for word.
+    Google shows these as a rich result for very few sites now, but the data still tells search
+    engines and AI assistants exactly which answer belongs to which question.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://saltlinepools.example/#questions",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does weekly pool service cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Weekly full service costs $165 a month for a pool under 15,000 gallons, with all chemicals included. Chemical-only service costs $109 a month. Pools of 15,000 to 25,000 gallons add $20 a month, and pools over 25,000 gallons add $40 a month. Our guide to what pool cleaning costs goes through each part of the price."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I have to sign a contract?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, there is no contract. You pay month to month and can cancel any time with a call or an email to the office."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast can you clear a green pool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most green pools are clear in 3 to 5 days. A green pool cleanup costs from $375, depending on how green and how big the pool is. We test the water, shock it, brush it and clean the filter, then keep coming back until you can see the floor."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are chemicals included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, both weekly plans include the chemicals. Your technician brings and adds everything your water needs, and the price stays the same in summer, when pools use the most chlorine."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if it rains or my pool turns cloudy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If your pool is not clear within 48 hours of a visit, we come back and put it right for free. Summer monsoon storms blow dust and leaves into pools, and water at 90°F uses up chlorine fast, so a pool can turn cloudy between visits. Call or email the office and your technician will come back."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which areas do you cover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We cover Copper Mesa and the towns within about 15 miles: Saguaro Heights, Ironwood Hills, Palo Verde Ranch, Desert Wells, Quail Creek, Agave Park and Sunstone. If you live just outside, call (480) 555-0147 and we’ll tell you whether a route reaches you."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to the main content</a>
+
+  <!-- Three shapes, drawn once and reused: a star for the rating, the logo mark (the sun over a water line) and an arrow head for the rail buttons. -->
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.47 5.36 5.86.68-4.34 4 1.16 5.78L10 14.52l-5.15 2.9 1.16-5.78-4.34-4 5.86-.68z"/></symbol>
+    <symbol id="mark" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="20" style="fill: var(--mark-sky, #C9EEF3)"/>
+      <circle cx="20" cy="12.5" r="5" style="fill: var(--mark-sun, #FFFFFF)"/>
+      <path d="M0.03 21c3.3 0 5-3.2 10-3.2s6.7 3.2 10 3.2 5-3.2 10-3.2 6.7 3.2 9.94 3.2A20 20 0 0 1 0.03 21z" style="fill: var(--mark-water, #1AA7C6)"/>
+      <path d="M6.5 28.6c2.3 0 3.4-1.9 6.75-1.9s4.45 1.9 6.75 1.9 3.4-1.9 6.75-1.9 4.45 1.9 6.75 1.9" style="fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="logo" href="index.html" aria-label="Saltline Pool Care home">
+        <svg class="logo__mark" width="40" height="40" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+        <span>Saltline Pool Care</span>
+      </a>
+
+      <!-- SEO: plain text links to the main sections of the site, in the HTML, on every page. -->
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="weekly-pool-service.html">Services</a></li>
+          <li><a href="#plans">Pricing</a></li>
+          <li><a href="service-area.html">Service area</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <!-- Local: the phone number is text and a tel: link, written the same way on every page. -->
+        <a class="site-header__phone" href="tel:+14805550147">(480) 555-0147</a>
+        <a class="button button--small site-header__quote" href="#quote">Get a free quote</a>
+        <!-- Without the script this link jumps to the same links in the footer. With it, it opens the menu. -->
+        <a class="menu-button" href="#footer-links" aria-controls="site-nav">Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!--
+      The first screen answers three questions: what do they do, where, and how do I start.
+      The pool fills the screen under the header, edge to edge. The heading, the first sentence and
+      both buttons sit in a solid white card at the lower left, and the proof points in solid chips
+      at the lower right, so no words sit bare on a moving picture.
+    -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <!--
+        Speed: the poster is a normal image and the largest thing on the first screen. It loads
+        straight away (fetchpriority="high", and preloaded in the head), so the page paints fast.
+        It is the first frame of the video, so the change from still to moving water is invisible.
+      -->
+      <picture class="hero__poster">
+        <source type="image/avif" srcset="assets/img/hero-poster-768.avif 768w, assets/img/hero-poster-1536.avif 1536w" sizes="100vw">
+        <source type="image/webp" srcset="assets/img/hero-poster-768.webp 768w, assets/img/hero-poster-1536.webp 1536w" sizes="100vw">
+        <img src="assets/img/hero-poster-1536.webp" width="1536" height="864" alt="An aerial view of a backyard pool with a spa, a stone deck and palm trees around it" fetchpriority="high">
+      </picture>
+
+      <!--
+        Motion: a silent loop filmed from above a backyard pool. It is decorative, so it is hidden from
+        screen readers and cannot be tabbed to, and it has no VideoObject data (see the note in the head).
+        Speed: preload="none" and no src. The sources wait in data-src until site.js gives them to the
+        video after the page has loaded, and only on screens at least 700px wide, when the visitor has
+        not asked for reduced motion and has not turned on Save-Data. Phones never download it.
+        It fades in over the poster once it can play. WebM first because it is smaller; MP4 for Safari.
+      -->
+      <video class="hero__video" width="1280" height="720" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-hero-video>
+        <source data-src="assets/video/hero-water.webm" type="video/webm">
+        <source data-src="assets/video/hero-water.mp4" type="video/mp4">
+      </video>
+
+      <!-- Motion: anything that moves for more than five seconds needs a way to stop it. The button shows once the video plays. -->
+      <button class="hero__pause pause-icon" type="button" data-video-toggle hidden>Pause video</button>
+
+      <div class="hero__body">
+        <div class="hero__card">
+          <!-- SEO: one H1, and it names the service, the town and the state people search for. Two lines at most on a wide screen. -->
+          <h1 class="h1" id="hero-heading">Pool cleaning in Copper Mesa, Arizona</h1>
+
+          <!-- SEO: the first sentence on the site says who the firm is, where, since when, what it does, how far it goes and its main promise. AI answers lift this line. -->
+          <p class="hero__lead">Saltline Pool Care is a pool service company in Copper Mesa, Arizona, that has cleaned, balanced and repaired pools within about 15 miles of town since 2014, with the same technician at your pool every week.</p>
+
+          <!-- SEO: two real links, each with words that say where it goes. -->
+          <p class="actions">
+            <a class="button" href="#quote">Get a free quote</a>
+            <a class="button button--line" href="#plans">See pricing</a>
+          </p>
+        </div>
+
+        <!-- SEO: the proof a search engine or an AI answer can quote, as plain text beside the heading. -->
+        <ul class="hero__proof" role="list">
+          <li><svg aria-hidden="true" focusable="false"><use href="#star"/></svg><a href="#reviews"><strong>4.9</strong> from 412 Google reviews</a></li>
+          <li><span><strong>About 900 pools</strong> every week</span></li>
+          <li><span><strong>No contracts</strong>, cancel any time</span></li>
+        </ul>
+      </div>
+
+      <!-- The water line: the foot of the hero is a gentle wave into the pool-blue strip below. -->
+      <svg class="wave wave--pool" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 38C160 38 250 14 420 14S700 50 900 50 1220 22 1440 30V70H0Z"/>
+      </svg>
+    </section>
+
+    <!--
+      Local: the towns and the promises, in words, right under the first screen.
+      Motion: the strip drifts sideways so it can hold more than one screen of words. It is a plain
+      list in the HTML; the script doubles it so it can loop, and adds a pause button. It pauses on
+      hover and focus, and stands still for visitors who ask for reduced motion.
+    -->
+    <div class="ticker" role="region" aria-label="Towns we cover and what every plan includes" data-ticker>
+      <div class="ticker__viewport">
+        <div class="ticker__track">
+          <ul class="ticker__group" role="list">
+            <li>Routes run Monday to Saturday</li>
+            <li>Copper Mesa</li>
+            <li>The same technician every week</li>
+            <li>Saguaro Heights</li>
+            <li>Ironwood Hills</li>
+            <li>A photo text after every visit</li>
+            <li>Palo Verde Ranch</li>
+            <li>Desert Wells</li>
+            <li>No contracts, cancel any time</li>
+            <li>Quail Creek</li>
+            <li>Agave Park</li>
+            <li>Back free if your pool is not clear within 48 hours</li>
+            <li>Sunstone</li>
+          </ul>
+        </div>
+      </div>
+      <button class="ticker__pause pause-icon" type="button" aria-label="Pause the moving strip" data-ticker-toggle hidden></button>
+    </div>
+
+    <!--
+      SEO: the six services, each one a link with the name of the service as the link text.
+      These links tell search engines which pages are the main pages of the site.
+      Local: the price of each, because people search for prices, and so do AI assistants.
+      Motion: the rail is a native scroller. It never moves on its own; the visitor swipes, scrolls,
+      uses the arrow keys or the Previous and Next buttons the script adds.
+    -->
+    <section class="band rail services-band" id="services" aria-labelledby="services-heading" data-rail>
+      <div class="wrap band__head">
+        <h2 class="h2" id="services-heading">Weekly pool service, cleanups and repairs</h2>
+        <div class="services-band__aside">
+          <p>Most of our customers are on weekly service. We also clear green pools, clean filters, fix equipment, acid wash and inspect pools for home buyers, whether or not you are on a plan.</p>
+          <div class="rail__controls" data-rail-controls hidden>
+            <button class="rail__button" type="button" aria-controls="services-rail" data-rail-prev><svg aria-hidden="true" focusable="false" style="transform: scaleX(-1)"><use href="#chevron"/></svg><span class="visually-hidden">Previous services</span></button>
+            <button class="rail__button" type="button" aria-controls="services-rail" data-rail-next><svg aria-hidden="true" focusable="false"><use href="#chevron"/></svg><span class="visually-hidden">Next services</span></button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="rail__track" id="services-rail" role="list" tabindex="0" aria-label="Pool services. Scroll sideways for more." data-rail-track>
+        <li class="rail__card rail__card--pool card-link">
+          <!-- Images: real width and height so nothing jumps while loading, AVIF then WebP, alt text that says what is in the picture, and lazy loading below the first screen. -->
+          <picture class="rail__photo">
+            <source type="image/avif" srcset="assets/img/service-weekly-768.avif 768w, assets/img/service-weekly-1536.avif 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <source type="image/webp" srcset="assets/img/service-weekly-768.webp 768w, assets/img/service-weekly-1536.webp 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <img src="assets/img/service-weekly-1536.webp" width="1536" height="1024" alt="A Saltline technician, seen from behind, skimming leaves from a backyard pool with a pole net, with desert mountains beyond the wall" loading="lazy" decoding="async" style="object-position: 32% 50%">
+          </picture>
+          <div class="rail__band">
+            <h3 class="h3"><a class="card-link__a" href="weekly-pool-service.html">Weekly pool service</a></h3>
+            <p>The same technician every week brushes, skims, vacuums and balances your water, then texts you a photo.</p>
+            <p class="rail__price">$165 a month, or $109 for chemicals only</p>
+          </div>
+        </li>
+
+        <li class="rail__card card-link">
+          <picture class="rail__photo">
+            <source type="image/avif" srcset="assets/img/pool-before-768.avif 768w, assets/img/pool-before-1536.avif 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <source type="image/webp" srcset="assets/img/pool-before-768.webp 768w, assets/img/pool-before-1536.webp 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <img src="assets/img/pool-before-1536.webp" width="1536" height="1024" alt="A backyard pool seen from above with green, cloudy water that hides the floor" loading="lazy" decoding="async" style="object-position: 40% 50%">
+          </picture>
+          <div class="rail__band">
+            <h3 class="h3"><a class="card-link__a" href="green-pool-cleanup.html">Green pool cleanup</a></h3>
+            <p>We shock, brush and filter a green pool until you can see the floor, usually in 3 to 5 days.</p>
+            <p class="rail__price">From $375</p>
+          </div>
+        </li>
+
+        <li class="rail__card card-link">
+          <picture class="rail__photo">
+            <source type="image/avif" srcset="assets/img/service-filter-768.avif 768w, assets/img/service-filter-1536.avif 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <source type="image/webp" srcset="assets/img/service-filter-768.webp 768w, assets/img/service-filter-1536.webp 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <img src="assets/img/service-filter-1536.webp" width="1536" height="1024" alt="Hands hosing down a dirty cartridge filter beside a stucco wall" loading="lazy" decoding="async" style="object-position: 68% 50%">
+          </picture>
+          <div class="rail__band">
+            <h3 class="h3"><a class="card-link__a" href="filter-cleaning.html">Filter cleaning</a></h3>
+            <p>We take the cartridges out, hose them clean and check the tank and the pressure gauge.</p>
+            <p class="rail__price">$135 for a cartridge filter</p>
+          </div>
+        </li>
+
+        <li class="rail__card card-link">
+          <picture class="rail__photo">
+            <source type="image/avif" srcset="assets/img/service-equipment-768.avif 768w, assets/img/service-equipment-1536.avif 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <source type="image/webp" srcset="assets/img/service-equipment-768.webp 768w, assets/img/service-equipment-1536.webp 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <img src="assets/img/service-equipment-1536.webp" width="1536" height="1024" alt="Gloved hands turning a valve on a pool pump, beside the filter tank and the heater" loading="lazy" decoding="async" style="object-position: 45% 50%">
+          </picture>
+          <div class="rail__band">
+            <h3 class="h3"><a class="card-link__a" href="pool-equipment-repair.html">Equipment repair</a></h3>
+            <p>Pumps, filters, heaters and automation, found and fixed by a trained technician.</p>
+            <p class="rail__price">Free diagnosis on a weekly plan, otherwise $95</p>
+          </div>
+        </li>
+
+        <li class="rail__card card-link">
+          <picture class="rail__photo">
+            <source type="image/avif" srcset="assets/img/service-tile-768.avif 768w, assets/img/service-tile-1536.avif 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <source type="image/webp" srcset="assets/img/service-tile-768.webp 768w, assets/img/service-tile-1536.webp 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <img src="assets/img/service-tile-1536.webp" width="1536" height="1024" alt="A gloved hand scrubbing the blue waterline tile of a pool with a stiff brush" loading="lazy" decoding="async" style="object-position: 52% 50%">
+          </picture>
+          <div class="rail__band">
+            <h3 class="h3"><a class="card-link__a" href="acid-wash.html">Acid wash and drain</a></h3>
+            <p>We drain the pool, acid wash the plaster to lift stains and scale, and refill it.</p>
+            <p class="rail__price">From $450</p>
+          </div>
+        </li>
+
+        <li class="rail__card card-link">
+          <picture class="rail__photo">
+            <source type="image/avif" srcset="assets/img/service-testing-768.avif 768w, assets/img/service-testing-1536.avif 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <source type="image/webp" srcset="assets/img/service-testing-768.webp 768w, assets/img/service-testing-1536.webp 1536w" sizes="(min-width: 700px) 52vw, 150vw">
+            <img src="assets/img/service-testing-1536.webp" width="1536" height="1024" alt="A hand holding up a vial of pool water for testing, with an open test kit on the pool deck" loading="lazy" decoding="async" style="object-position: 38% 50%">
+          </picture>
+          <div class="rail__band">
+            <h3 class="h3"><a class="card-link__a" href="pool-inspections.html">Pool inspections for home buyers</a></h3>
+            <p>The pool, the equipment and the water checked before you buy the house.</p>
+            <p class="rail__price">$195, with a written report the same day</p>
+          </div>
+        </li>
+
+        <li class="rail__card rail__card--end">
+          <div class="rail__band">
+            <h3 class="h3">Not sure what your pool needs?</h3>
+            <p>Call the office or ask for a free quote, and we will tell you which service fits your pool and what it costs.</p>
+            <p class="rail__end-phone"><a class="phone" href="tel:+14805550147">(480) 555-0147</a></p>
+            <p><a class="button" href="#quote">Get a free quote</a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!--
+      Local: one real job, with the town, the time it took, the price and the month. It shows the work
+      is real and local, and answers "what would mine cost" for a pool like this one.
+      Motion: the slider is the page's big moment, edge to edge and tall. Without the script the two
+      photos sit side by side with their labels. With it they stack, and the range input over the photo
+      moves the line by mouse, touch or arrow keys. Both are the same photo from the same spot.
+    -->
+    <section class="ba-full" id="before-and-after" aria-labelledby="ba-heading">
+      <div class="compare compare--full" data-compare>
+        <figure class="compare__pane compare__pane--before">
+          <picture>
+            <source type="image/avif" srcset="assets/img/pool-before-768.avif 768w, assets/img/pool-before-1536.avif 1536w" sizes="100vw">
+            <source type="image/webp" srcset="assets/img/pool-before-768.webp 768w, assets/img/pool-before-1536.webp 1536w" sizes="100vw">
+            <img src="assets/img/pool-before-1536.webp" width="1536" height="1024" alt="The Desert Wells pool before the cleanup: green, cloudy water hiding the floor, beside travertine paving, two loungers and a potted agave" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="compare__tag">Before</figcaption>
+        </figure>
+        <figure class="compare__pane compare__pane--after">
+          <picture>
+            <source type="image/avif" srcset="assets/img/pool-after-768.avif 768w, assets/img/pool-after-1536.avif 1536w" sizes="100vw">
+            <source type="image/webp" srcset="assets/img/pool-after-768.webp 768w, assets/img/pool-after-1536.webp 1536w" sizes="100vw">
+            <img src="assets/img/pool-after-1536.webp" width="1536" height="1024" alt="The same pool four days later: clear turquoise water with the floor and the steps in view" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="compare__tag">After</figcaption>
+        </figure>
+        <input class="compare__range" type="range" min="0" max="100" value="50" step="1" aria-label="Before and after: move to compare the photos" hidden>
+        <span class="compare__handle" aria-hidden="true">
+          <span class="compare__knob"><svg viewBox="0 0 24 24"><path d="M9 6.5L3.5 12 9 17.5M15 6.5l5.5 5.5-5.5 5.5"/></svg></span>
+        </span>
+      </div>
+
+      <div class="card card--white ba-full__card">
+        <h2 class="h2" id="ba-heading">A green pool in Desert Wells, clear in four days</h2>
+        <p>This pool sat green for most of the summer while the house was empty. Both photos are from the same spot, on the first day and the fourth.</p>
+        <p class="ba-full__hint" data-compare-hint hidden>Drag the line across the photo, or use the arrow keys, to compare.</p>
+        <dl class="facts ba-full__facts">
+          <div><dt>Service</dt><dd>Green pool cleanup</dd></div>
+          <div><dt>Clear in</dt><dd>Four days</dd></div>
+          <div><dt>Price</dt><dd>$375</dd></div>
+          <div><dt>When</dt><dd><time datetime="2026-09">September 2026</time></dd></div>
+        </dl>
+        <p><a class="button button--line" href="green-pool-cleanup.html">About green pool cleanup</a></p>
+      </div>
+    </section>
+
+    <!--
+      SEO: what happens at every visit, as a numbered list in the order it happens. Search engines and
+      AI answers read an ordered list as a sequence, which is what "what does pool service include" needs.
+      Motion: on a wide screen the steps scroll on the left while the photo for the step in the middle of
+      the screen shows on the right. Without the script, and on a phone, every step shows with its photo.
+    -->
+    <section class="band band--aqua" id="how-it-works" aria-labelledby="how-heading">
+      <div class="wrap band__head">
+        <h2 class="h2" id="how-heading">How a weekly visit works</h2>
+        <p>The same technician comes on the same route every week and does the same six things at every visit, in this order, then texts you before driving to the next pool.</p>
+      </div>
+
+      <div class="story" data-story>
+        <ol class="story__steps" role="list">
+          <li class="story__step" data-story-step>
+            <picture class="story__photo">
+              <source type="image/avif" srcset="assets/img/service-weekly-768.avif 768w, assets/img/service-weekly-1536.avif 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <source type="image/webp" srcset="assets/img/service-weekly-768.webp 768w, assets/img/service-weekly-1536.webp 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <img src="assets/img/service-weekly-1536.webp" width="1536" height="1024" alt="A technician skimming leaves off the surface of a backyard pool with a pole net" loading="lazy" decoding="async">
+            </picture>
+            <div class="story__text">
+              <h3 class="h3">Skim and empty the baskets</h3>
+              <p>Leaves and bugs come off the surface with a pole net, and we empty the skimmer and pump baskets so the water keeps moving.</p>
+            </div>
+          </li>
+          <li class="story__step" data-story-step>
+            <picture class="story__photo">
+              <source type="image/avif" srcset="assets/img/service-tile-768.avif 768w, assets/img/service-tile-1536.avif 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <source type="image/webp" srcset="assets/img/service-tile-768.webp 768w, assets/img/service-tile-1536.webp 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <img src="assets/img/service-tile-1536.webp" width="1536" height="1024" alt="A gloved hand brushing the blue waterline tile of a pool" loading="lazy" decoding="async">
+            </picture>
+            <div class="story__text">
+              <h3 class="h3">Brush and vacuum</h3>
+              <p>We brush the walls, the steps and the waterline tile, then vacuum the floor, so the filter only has to catch the fine stuff.</p>
+            </div>
+          </li>
+          <li class="story__step" data-story-step>
+            <picture class="story__photo">
+              <source type="image/avif" srcset="assets/img/service-testing-768.avif 768w, assets/img/service-testing-1536.avif 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <source type="image/webp" srcset="assets/img/service-testing-768.webp 768w, assets/img/service-testing-1536.webp 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <img src="assets/img/service-testing-1536.webp" width="1536" height="1024" alt="A hand holding up a vial of pool water during a water test, with the test kit on the deck" loading="lazy" decoding="async">
+            </picture>
+            <div class="story__text">
+              <h3 class="h3">Test and balance the water</h3>
+              <p>We test chlorine, pH and alkalinity at the pool and add what it needs from the truck. The chemicals are included.</p>
+            </div>
+          </li>
+          <li class="story__step" data-story-step>
+            <picture class="story__photo">
+              <source type="image/avif" srcset="assets/img/service-filter-768.avif 768w, assets/img/service-filter-1536.avif 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <source type="image/webp" srcset="assets/img/service-filter-768.webp 768w, assets/img/service-filter-1536.webp 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <img src="assets/img/service-filter-1536.webp" width="1536" height="1024" alt="Hands rinsing a cartridge filter with a hose" loading="lazy" decoding="async">
+            </picture>
+            <div class="story__text">
+              <h3 class="h3">Check the filter</h3>
+              <p>We read the filter pressure every week and tell you when the cartridges need a clean, before the water starts to cloud.</p>
+            </div>
+          </li>
+          <li class="story__step" data-story-step>
+            <picture class="story__photo">
+              <source type="image/avif" srcset="assets/img/service-equipment-768.avif 768w, assets/img/service-equipment-1536.avif 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <source type="image/webp" srcset="assets/img/service-equipment-768.webp 768w, assets/img/service-equipment-1536.webp 1536w" sizes="(min-width: 1000px) 60vw, 92vw">
+              <img src="assets/img/service-equipment-1536.webp" width="1536" height="1024" alt="Gloved hands checking a valve on the pool pump beside the filter tank and the heater" loading="lazy" decoding="async">
+            </picture>
+            <div class="story__text">
+              <h3 class="h3">Look over the equipment</h3>
+              <p>We look over the pump, the heater and the timer for leaks and odd noises. On a weekly plan, a diagnosis is free.</p>
+            </div>
+          </li>
+          <li class="story__step" data-story-step>
+            <!-- The text a customer gets after each visit, drawn in HTML and CSS. The words are real text, so they are read and indexed like the rest of the page. -->
+            <figure class="msg">
+              <div class="msg__head">
+                <svg width="40" height="40" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+                <p class="msg__name">Saltline Pool Care <span class="msg__sub">Text message</span></p>
+              </div>
+              <div class="msg__bubble">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/pool-after-768.avif 768w" sizes="17rem">
+                  <source type="image/webp" srcset="assets/img/pool-after-768.webp 768w" sizes="17rem">
+                  <img src="assets/img/pool-after-768.webp" width="768" height="512" alt="Photo in the text: the customer’s pool from above after the visit, with clear turquoise water" loading="lazy" decoding="async">
+                </picture>
+                <p class="msg__text">Pool clear, filter pressure normal, chlorine 3 ppm, pH 7.5</p>
+              </div>
+              <p class="msg__time">Tuesday 10:42 AM</p>
+              <figcaption class="visually-hidden">An example of the text you get after every visit: a photo of your pool and your water readings.</figcaption>
+            </figure>
+            <div class="story__text">
+              <h3 class="h3">Text you the results</h3>
+              <p>Before we leave, you get a text with a photo of your pool and your water readings, so you never have to walk out and check.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!--
+      SEO: the prices as real text. The plan picker works out a monthly price as you choose, and the
+      full price list sits beside it as a table, so search engines and people without scripts see
+      every price. Motion: the light rippling over this band is decoration only (see site.css).
+    -->
+    <section class="band band--pool ripple" id="plans" aria-labelledby="plans-heading">
+      <div class="wrap">
+        <div class="band__head">
+          <h2 class="h2" id="plans-heading">Weekly pool service plans and prices</h2>
+          <p>Pick a plan and your pool size to see your monthly price. Every price we charge is in the table, and no plan has a contract.</p>
+        </div>
+
+        <div class="plans">
+          <!-- Real radio buttons in fieldsets, so the choice works by mouse, touch and keyboard. The script keeps the total up to date. -->
+          <div class="plan-picker" data-plan-picker>
+            <div class="plan-picker__choices">
+              <fieldset>
+                <legend>Plan</legend>
+                <div class="plan-options">
+                  <label class="option">
+                    <input type="radio" name="plan" value="full" data-price="165" data-label="Weekly full service" checked>
+                    <span class="option__name">Weekly full service</span>
+                    <span class="option__price">$165 a month</span>
+                    <span class="option__text">Brushing, skimming, vacuuming and a filter check. Chemicals included.</span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="plan" value="chemical" data-price="109" data-label="Chemical-only service">
+                    <span class="option__name">Chemical-only</span>
+                    <span class="option__price">$109 a month</span>
+                    <span class="option__text">We test and balance the water every week, chemicals included. You do the cleaning.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Pool size</legend>
+                <div class="size-options">
+                  <label class="option">
+                    <input type="radio" name="pool-size" value="under-15000" data-add="0" data-label="under 15,000 gallons" checked>
+                    <span class="option__name">Under 15,000 gallons</span>
+                    <span class="option__price">Included</span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="pool-size" value="15000-25000" data-add="20" data-label="of 15,000 to 25,000 gallons">
+                    <span class="option__name">15,000 to 25,000 gallons</span>
+                    <span class="option__price">Add $20 a month</span>
+                  </label>
+                  <label class="option">
+                    <input type="radio" name="pool-size" value="over-25000" data-add="40" data-label="over 25,000 gallons">
+                    <span class="option__name">Over 25,000 gallons</span>
+                    <span class="option__price">Add $40 a month</span>
+                  </label>
+                </div>
+                <p class="plan-picker__hint">Not sure? Pick the closest. Your technician checks the size on the first visit.</p>
+              </fieldset>
+            </div>
+
+            <!-- Hidden until the script is ready, so it never shows a total that does not match the choice. The price is a display number, not a heading. -->
+            <div class="plan-total" data-plan-total hidden>
+              <div>
+                <p class="plan-total__label">Your monthly price</p>
+                <p class="plan-total__figure"><output class="display" data-plan-output aria-live="polite">$165</output> <span class="plan-total__per">a month</span></p>
+                <p class="plan-total__note" data-plan-summary>Weekly full service for a pool under 15,000 gallons. No contract.</p>
+              </div>
+              <a class="button" href="#quote" data-plan-quote>Get a free quote</a>
+            </div>
+          </div>
+
+          <div class="card plans__list">
+            <div class="table-wrap">
+              <table class="price-table">
+                <caption>Saltline Pool Care prices, December 2026</caption>
+                <thead>
+                  <tr><th scope="col">Service</th><th scope="col">Price</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="price-table__group"><th scope="colgroup" colspan="2">Weekly service</th></tr>
+                  <tr><th scope="row">Weekly full service <span class="price-table__note">Pool under 15,000 gallons, chemicals included</span></th><td>$165 a month</td></tr>
+                  <tr><th scope="row">Chemical-only service <span class="price-table__note">Pool under 15,000 gallons, chemicals included</span></th><td>$109 a month</td></tr>
+                  <tr><th scope="row">Pool of 15,000 to 25,000 gallons</th><td>Add $20 a month</td></tr>
+                  <tr><th scope="row">Pool over 25,000 gallons</th><td>Add $40 a month</td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="price-table__group"><th scope="colgroup" colspan="2">One-off jobs</th></tr>
+                  <tr><th scope="row">Green pool cleanup <span class="price-table__note">Usually clear in 3 to 5 days</span></th><td>From $375</td></tr>
+                  <tr><th scope="row">Filter cleaning <span class="price-table__note">Cartridge filter</span></th><td>$135</td></tr>
+                  <tr><th scope="row">Equipment repair diagnosis <span class="price-table__note">Free for customers on a weekly plan</span></th><td>$95</td></tr>
+                  <tr><th scope="row">Acid wash and drain</th><td>From $450</td></tr>
+                  <tr><th scope="row">Pool inspection for home buyers <span class="price-table__note">Written report the same day</span></th><td>$195</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local: the promises that come with every plan, as plain sentences people and AI answers can quote. -->
+        <div class="plans__promise">
+          <h3 class="h3">Every weekly plan comes with</h3>
+          <ul class="ticks" role="list">
+            <li>The same technician every week</li>
+            <li>A text after every visit with a photo of your pool and your water readings</li>
+            <li>No contract. Cancel any time</li>
+            <li>A free return visit if your pool is not clear within 48 hours</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SEO: the Google rating, the firm's true numbers and real quotes, each with a first name and
+      initial, a town, the job and the month, written into the page. They are not marked up as review
+      data: see the note in the head.
+    -->
+    <section class="band proof" id="reviews" aria-labelledby="reviews-heading">
+      <div class="wrap">
+        <div class="band__head">
+          <h2 class="h2" id="reviews-heading">What pool owners around Copper Mesa say</h2>
+          <div>
+            <p>The numbers behind the firm as they stand in December 2026, and three reviews as they were written.</p>
+            <p class="proof__more"><a class="button button--line" href="reviews.html">Read more reviews</a></p>
+          </div>
+        </div>
+
+        <!-- SEO: the facts about the firm as short, quotable numbers. Each one is true and appears again in the about section. -->
+        <dl class="bignums">
+          <div>
+            <dt class="display">4.9</dt>
+            <dd><span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><br>out of 5 from 412 Google reviews</dd>
+          </div>
+          <div>
+            <dt class="display">2014</dt>
+            <dd>the year Marco Reyes started Saltline in Copper Mesa</dd>
+          </div>
+          <div>
+            <dt class="display">14</dt>
+            <dd>technicians, each with their own route, all employed by us</dd>
+          </div>
+          <div>
+            <dt class="display"><small>about</small>900</dt>
+            <dd>pools serviced every week</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="quotes proof__quotes">
+        <figure class="quote quote--pool">
+          <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+          <blockquote><p>We bought the house with a green pool. Saltline had it clear in four days, and the same tech has come every Tuesday since. I like the photo after each visit. I never have to walk out and check.</p></blockquote>
+          <figcaption class="quote__who"><span class="quote__name">Lauren M., Saguaro Heights</span><span class="quote__job">Green pool cleanup, then weekly service. <time datetime="2026-10">October 2026</time>.</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+          <blockquote><p>Our pump started grinding on a Friday. Our tech looked at it on his next visit, found a worn bearing and had it fixed two days later. The diagnosis was free because we are on the weekly plan.</p></blockquote>
+          <figcaption class="quote__who"><span class="quote__name">Rick T., Quail Creek</span><span class="quote__job">Equipment repair. <time datetime="2026-08">August 2026</time>.</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
+          <blockquote><p>We were buying a house with a pool and had no idea what to look for. The report came the same evening, with photos, and found a cracked filter tank that the seller then replaced.</p></blockquote>
+          <figcaption class="quote__who"><span class="quote__name">Priya K., Palo Verde Ranch</span><span class="quote__job">Pool inspection. <time datetime="2026-11">November 2026</time>.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!--
+      Local: every town the firm covers, each one a link to its own page, plus a ZIP check. These links
+      are how the area pages get found. The footer repeats them in full ("Pool cleaning in Sunstone"),
+      which is the phrase people type. Motion: the second band with the rippling light.
+    -->
+    <section class="band band--aqua ripple area-band" id="service-area" aria-labelledby="area-heading">
+      <div class="area">
+        <!--
+          Speed: the map is drawn in the page as an SVG, so there is no map script to load and nothing
+          from another company's server. It is a sketch of distances on a square-mile grid, not real geography.
+        -->
+        <figure class="area__map">
+          <svg class="map map--wide" viewBox="0 0 1440 640" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">Map of the area Saltline Pool Care covers</title>
+            <desc id="map-desc">A simple map with Copper Mesa at the center and rings 5, 10 and 15 miles out. Inside the outer ring are Saguaro Heights, Ironwood Hills, Palo Verde Ranch, Desert Wells, Quail Creek, Agave Park and Sunstone.</desc>
+            <defs>
+              <pattern id="mile-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path class="map__grid" d="M40 0H0V40"/></pattern>
+            </defs>
+            <rect width="1440" height="640" fill="url(#mile-grid)"/>
+            <circle class="map__disc" cx="940" cy="320" r="300"/>
+            <circle class="map__ring" cx="940" cy="320" r="100"/>
+            <circle class="map__ring" cx="940" cy="320" r="200"/>
+            <circle class="map__ring map__ring--edge" cx="940" cy="320" r="300"/>
+            <text class="map__scale" x="940" y="413" text-anchor="middle">5 miles</text>
+            <text class="map__scale" x="940" y="513" text-anchor="middle">10 miles</text>
+            <text class="map__scale" x="940" y="613" text-anchor="middle">15 miles</text>
+            <g class="map__town"><circle cx="1001" cy="269" r="7"/><text x="1015" y="262">Saguaro Heights</text></g>
+            <g class="map__town"><circle cx="836" cy="260" r="7"/><text x="822" y="266" text-anchor="end">Ironwood Hills</text></g>
+            <g class="map__town"><circle cx="885" cy="470" r="7"/><text x="871" y="476" text-anchor="end">Palo Verde Ranch</text></g>
+            <g class="map__town"><circle cx="1078" cy="436" r="7"/><text x="1078" y="470" text-anchor="middle">Desert Wells</text></g>
+            <g class="map__town"><circle cx="921" cy="101" r="7"/><text x="935" y="107">Quail Creek</text></g>
+            <g class="map__town"><circle cx="714" cy="402" r="7"/><text x="714" y="382" text-anchor="middle">Agave Park</text></g>
+            <g class="map__town"><circle cx="1180" cy="238" r="7"/><text x="1180" y="218" text-anchor="middle">Sunstone</text></g>
+            <g class="map__home"><circle cx="940" cy="320" r="12"/><text x="940" y="362" text-anchor="middle">Copper Mesa</text></g>
+          </svg>
+          <figcaption class="area__caption">The rings are 5, 10 and 15 miles from our office in Copper Mesa.</figcaption>
+        </figure>
+
+        <div class="card card--white area__card">
+          <h2 class="h2" id="area-heading">Pool service in Copper Mesa and the towns within 15 miles</h2>
+          <p class="area__lead">Our routes run Monday to Saturday from our office on E. Ironwood Drive in Copper Mesa. Each technician keeps to their own route, so your pool is on a short, regular round.</p>
+
+          <!--
+            Local: the ZIP check. It is a real form: without the script it sends the visitor to the
+            service area page. With it, the answer appears here, with a link to that town's page.
+            The ZIP codes it knows are on the town links below (data-zips).
+          -->
+          <form class="zip-check" action="service-area.html" method="get" data-zip-check data-phone="(480) 555-0147" data-tel="+14805550147">
+            <label class="zip-check__label" for="zip-check-input">Do you cover my area?</label>
+            <div class="zip-check__row">
+              <input id="zip-check-input" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="Your ZIP code" required>
+              <button class="button" type="submit">Check my ZIP</button>
+            </div>
+            <p class="zip-check__answer" data-zip-answer aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="wrap area__towns">
+        <h3 class="h3">Towns we cover</h3>
+        <ul class="towns" role="list">
+          <li><a href="pool-cleaning-copper-mesa.html" data-town="Copper Mesa" data-zips="85399 85401">Copper Mesa <span>our base</span></a></li>
+          <li><a href="pool-cleaning-saguaro-heights.html" data-town="Saguaro Heights" data-zips="85403 85404">Saguaro Heights <span>4 miles</span></a></li>
+          <li><a href="pool-cleaning-ironwood-hills.html" data-town="Ironwood Hills" data-zips="85406">Ironwood Hills <span>6 miles</span></a></li>
+          <li><a href="pool-cleaning-palo-verde-ranch.html" data-town="Palo Verde Ranch" data-zips="85408">Palo Verde Ranch <span>8 miles</span></a></li>
+          <li><a href="pool-cleaning-desert-wells.html" data-town="Desert Wells" data-zips="85410 85411">Desert Wells <span>9 miles</span></a></li>
+          <li><a href="pool-cleaning-quail-creek.html" data-town="Quail Creek" data-zips="85413">Quail Creek <span>11 miles</span></a></li>
+          <li><a href="pool-cleaning-agave-park.html" data-town="Agave Park" data-zips="85415">Agave Park <span>12 miles</span></a></li>
+          <li><a href="pool-cleaning-sunstone.html" data-town="Sunstone" data-zips="85417">Sunstone <span>14 miles</span></a></li>
+        </ul>
+        <p class="area__call">Just outside the ring? Call <a href="tel:+14805550147">(480) 555-0147</a> and we’ll tell you whether a route reaches you. <a href="service-area.html">See the full service area</a></p>
+      </div>
+    </section>
+
+    <!--
+      SEO: who the firm is, in full sentences, then the same facts as a list.
+      When someone asks a search engine or an AI assistant about the firm, this is the passage it draws on.
+    -->
+    <section class="band about-band" id="about" aria-labelledby="about-heading">
+      <div class="bleed about">
+        <picture class="bleed__photo">
+          <source type="image/avif" srcset="assets/img/truck-768.avif 768w, assets/img/truck-1536.avif 1536w" sizes="(min-width: 1000px) 56vw, 100vw">
+          <source type="image/webp" srcset="assets/img/truck-768.webp 768w, assets/img/truck-1536.webp 1536w" sizes="(min-width: 1000px) 56vw, 100vw">
+          <img src="assets/img/truck-1536.webp" width="1536" height="1024" alt="A plain white Saltline pickup with a ladder rack of pool poles, parked outside a stucco house with a tile roof" loading="lazy" decoding="async">
+        </picture>
+
+        <div class="bleed__text about__text">
+          <h2 class="h2" id="about-heading">About Saltline Pool Care</h2>
+          <p class="lead">Saltline Pool Care is a pool service company at 4820 E. Ironwood Drive in Copper Mesa, Arizona. Marco Reyes started it in 2014 and still runs it.</p>
+          <p>Today 14 technicians look after about 900 pools a week in Copper Mesa and the towns within about 15 miles. Every one of them is employed by us, trained by us and insured, and each has their own route, so the person at your pool knows it well. We clean and balance pools every week, clear green ones, repair equipment and inspect pools for people buying a house.</p>
+
+          <dl class="facts about__facts">
+            <div><dt>Founded</dt><dd>2014, by Marco Reyes</dd></div>
+            <div><dt>Team</dt><dd>14 trained technicians, all employees</dd></div>
+            <div><dt>Pools</dt><dd>About 900 every week</dd></div>
+            <div><dt>Area</dt><dd>Copper Mesa and towns within about 15 miles</dd></div>
+            <div><dt>Routes</dt><dd>Monday to Saturday</dd></div>
+            <div><dt>Insurance</dt><dd>Insured</dd></div>
+          </dl>
+
+          <!-- SEO: a link in the body copy to the page about the firm, with words that say where it goes. -->
+          <p><a class="button button--line" href="about.html">Read more about us</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      SEO: the questions people ask before they call, each answered in its first sentence.
+      Native <details>, so the text is in the HTML whether or not it is open. It matches the FAQ data above.
+    -->
+    <section class="band band--pool" id="questions" aria-labelledby="faq-heading">
+      <div class="wrap faq">
+        <div class="faq__head">
+          <h2 class="h2" id="faq-heading">Questions about pool service</h2>
+          <p>If yours is not here, call <a href="tel:+14805550147">(480) 555-0147</a> and ask. The office answers Monday to Friday 7am to 5pm and Saturday 8am to noon.</p>
+          <p><a class="button button--line" href="how-much-does-pool-cleaning-cost.html">What pool cleaning costs</a></p>
+        </div>
+
+        <div class="faq__list">
+          <details class="qa" open>
+            <summary><h3>How much does weekly pool service cost?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body">
+              <p>Weekly full service costs $165 a month for a pool under 15,000 gallons, with all chemicals included. Chemical-only service costs $109 a month. Pools of 15,000 to 25,000 gallons add $20 a month, and pools over 25,000 gallons add $40 a month. Our <a href="how-much-does-pool-cleaning-cost.html">guide to what pool cleaning costs</a> goes through each part of the price.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><h3>Do I have to sign a contract?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body">
+              <p>No, there is no contract. You pay month to month and can cancel any time with a call or an email to the office.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><h3>How fast can you clear a green pool?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body">
+              <p>Most green pools are clear in 3 to 5 days. A green pool cleanup costs from $375, depending on how green and how big the pool is. We test the water, shock it, brush it and clean the filter, then keep coming back until you can see the floor.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><h3>Are chemicals included?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body">
+              <p>Yes, both weekly plans include the chemicals. Your technician brings and adds everything your water needs, and the price stays the same in summer, when pools use the most chlorine.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><h3>What happens if it rains or my pool turns cloudy?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body">
+              <p>If your pool is not clear within 48 hours of a visit, we come back and put it right for free. Summer monsoon storms blow dust and leaves into pools, and water at 90°F uses up chlorine fast, so a pool can turn cloudy between visits. Call or email the office and your technician will come back.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary><h3>Which areas do you cover?</h3><span class="qa__icon" aria-hidden="true"></span></summary>
+            <div class="qa__body">
+              <p>We cover Copper Mesa and the towns within about 15 miles: Saguaro Heights, Ironwood Hills, Palo Verde Ranch, Desert Wells, Quail Creek, Agave Park and Sunstone. If you live just outside, call <a href="tel:+14805550147">(480) 555-0147</a> and we’ll tell you whether a route reaches you.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Local: the quote form, and beside it the address, hours, phone and email as real text. They
+      match the structured data at the top of the page, and should match everywhere else the firm is
+      listed, starting with its Google Business Profile.
+    -->
+    <section class="quote-band" id="quote" aria-labelledby="quote-heading">
+      <div class="quote-band__main">
+        <h2 class="h2" id="quote-heading">Get a free quote</h2>
+        <p class="quote-band__lead">Tell us about your pool. We call or text you back within one business day with a price, and there is nothing to sign.</p>
+
+        <!-- Every field has a real label, and the right keyboard and autofill on a phone. Point the action at your own form handler. -->
+        <form class="card form quote-form" action="#" method="post">
+          <div class="field">
+            <label for="quote-name">Your name</label>
+            <input id="quote-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="quote-phone">Phone number</label>
+            <input id="quote-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="quote-email">Email</label>
+            <input id="quote-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="quote-zip">ZIP code</label>
+            <input id="quote-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required>
+          </div>
+          <div class="field">
+            <label for="quote-service">Service</label>
+            <select id="quote-service" name="service" required>
+              <option value="">Choose one</option>
+              <option>Weekly pool service</option>
+              <option>Green pool cleanup</option>
+              <option>Filter cleaning</option>
+              <option>Equipment repair</option>
+              <option>Acid wash and drain</option>
+              <option>Pool inspection for home buyers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quote-size">Pool size</label>
+            <select id="quote-size" name="pool_size">
+              <option value="">Choose one</option>
+              <option value="under-15000">Under 15,000 gallons</option>
+              <option value="15000-25000">15,000 to 25,000 gallons</option>
+              <option value="over-25000">Over 25,000 gallons</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="quote-message">About your pool <span class="field__hint">You can leave this blank</span></label>
+            <textarea id="quote-message" name="message" rows="4"></textarea>
+          </div>
+          <div class="form__end">
+            <button class="button" type="submit">Send my quote request</button>
+            <p class="form__note">We use your details only to reply about your pool. <a href="privacy.html">Read our privacy notice</a></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="quote-band__side">
+        <picture class="quote-band__photo">
+          <source type="image/avif" srcset="assets/img/pool-dusk-768.avif 768w, assets/img/pool-dusk-1536.avif 1536w" sizes="(min-width: 1000px) 60vw, 100vw">
+          <source type="image/webp" srcset="assets/img/pool-dusk-768.webp 768w, assets/img/pool-dusk-1536.webp 1536w" sizes="(min-width: 1000px) 60vw, 100vw">
+          <img src="assets/img/pool-dusk-1536.webp" width="1536" height="1024" alt="A backyard pool at dusk with its lights on, beside a covered patio with string lights and a saguaro against an orange sky" loading="lazy" decoding="async">
+        </picture>
+
+        <div class="card card--white contact quote-band__contact">
+          <p class="contact__label">Call the office</p>
+          <p><a class="phone" href="tel:+14805550147">(480) 555-0147</a></p>
+          <dl class="facts facts--stack">
+            <div><dt>Email</dt><dd><a href="mailto:hello@saltlinepools.example">hello@saltlinepools.example</a></dd></div>
+            <div><dt>Address</dt><dd><address>Saltline Pool Care<br>4820 E. Ironwood Drive, Suite 6<br>Copper Mesa, AZ 85399</address></dd></div>
+          </dl>
+          <table class="hours">
+            <caption>Office hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td>7am to 5pm</td></tr>
+              <tr><th scope="row">Saturday</th><td>8am to noon</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p class="contact__routes">Routes run Monday to Saturday.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Local: the name, address and phone again as text, the same on every page, with links to every service and every town. -->
+  <footer class="footer" id="footer">
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 30C220 22 540 50 740 50S1100 14 1260 14 1440 30 1440 38V70H0Z"/>
+    </svg>
+
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__firm">
+          <a class="logo footer__logo" href="index.html" aria-label="Saltline Pool Care home">
+            <svg class="logo__mark" width="40" height="40" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+            <span>Saltline Pool Care</span>
+          </a>
+          <p class="footer__about">Pool cleaning and weekly pool service in Copper Mesa, Arizona, since 2014.</p>
+          <address>4820 E. Ironwood Drive, Suite 6<br>Copper Mesa, AZ 85399</address>
+          <p><a class="footer__phone" href="tel:+14805550147">(480) 555-0147</a></p>
+          <p><a href="mailto:hello@saltlinepools.example">hello@saltlinepools.example</a></p>
+          <p class="footer__hours">Office open Monday to Friday 7am to 5pm and Saturday 8am to noon. Routes run Monday to Saturday.</p>
+        </div>
+
+        <div class="footer__links" id="footer-links">
+          <nav aria-label="Pool services">
+            <h2>Pool services</h2>
+            <ul role="list">
+              <li><a href="weekly-pool-service.html">Weekly pool service</a></li>
+              <li><a href="green-pool-cleanup.html">Green pool cleanup</a></li>
+              <li><a href="filter-cleaning.html">Filter cleaning</a></li>
+              <li><a href="pool-equipment-repair.html">Equipment repair</a></li>
+              <li><a href="acid-wash.html">Acid wash and drain</a></li>
+              <li><a href="pool-inspections.html">Pool inspections</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Areas we cover">
+            <h2>Areas we cover</h2>
+            <ul role="list">
+              <li><a href="pool-cleaning-copper-mesa.html">Pool cleaning in Copper Mesa</a></li>
+              <li><a href="pool-cleaning-saguaro-heights.html">Pool cleaning in Saguaro Heights</a></li>
+              <li><a href="pool-cleaning-ironwood-hills.html">Pool cleaning in Ironwood Hills</a></li>
+              <li><a href="pool-cleaning-palo-verde-ranch.html">Pool cleaning in Palo Verde Ranch</a></li>
+              <li><a href="pool-cleaning-desert-wells.html">Pool cleaning in Desert Wells</a></li>
+              <li><a href="pool-cleaning-quail-creek.html">Pool cleaning in Quail Creek</a></li>
+              <li><a href="pool-cleaning-agave-park.html">Pool cleaning in Agave Park</a></li>
+              <li><a href="pool-cleaning-sunstone.html">Pool cleaning in Sunstone</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <p>© 2026 Saltline Pool Care. Insured pool service with trained technicians in Copper Mesa, Arizona.</p>
+        <ul role="list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="service-area.html">Service area</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="guides.html">Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Local: on a phone, calling and asking for a quote stay one tap away at the foot of the screen. -->
+  <div class="phonebar sticky-buy">
+    <a class="button button--white" href="tel:+14805550147">Call <span class="visually-hidden">(480) 555-0147</span></a>
+    <a class="button" href="#quote">Get a quote</a>
+  </div>
+
+  <!-- Speed: one small script, loaded after the page has been read. The page reads and works without it. -->
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

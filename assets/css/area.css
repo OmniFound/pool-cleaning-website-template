@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Area page (Saguaro Heights). Loads after site.css, and holds only what
+   this page needs: where each block sits in each band, at each width, and
+   the two drawings made for this town (the route map and the year of water
+   temperatures). The parts themselves (hero, chips, facts, quotes, towns,
+   questions, form) come from site.css.
+
+   1. First screen   2. Route map and technician   3. Recent jobs
+   4. Pools and yards   5. A year in a pool   6. Reviews
+   7. Services and nearby towns   8. Questions   9. Quote
+   10. Middle screens   11. Phones
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+/* The street fills the screen under the header, a little shorter than the home page's water, so the next band shows. */
+.area-hero { min-height: max(36rem, calc(94svh - var(--header-h))); }
+.area-hero .hero__poster img { object-position: 50% 58%; }
+.hero__card .breadcrumb { margin-bottom: -0.1rem; color: var(--navy-soft); }
+.wave--aqua { --wave-fill: var(--aqua); }
+@media (min-width: 1100px) {
+  .area-hero .hero__card { max-width: min(43rem, 49vw); }
+}
+
+/* 2. Route map and technician --------------------------------------------- */
+
+/* The words keep to the gutter on the left; the map runs off the right edge of the screen. */
+.route__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--gap) clamp(2rem, 5vw, 5.5rem); padding-left: var(--gutter); }
+.route__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+.route__lead { max-width: 36em; color: var(--navy-soft); }
+
+/* The two days, each with a small key that matches its fill on the map. */
+.route__days { width: 100%; }
+.route__days > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.3rem 1.25rem; padding: 1rem 0; border-top: 1px solid var(--line-strong); }
+.route__days > div:last-child { border-bottom: 1px solid var(--line-strong); }
+.route__days dt { display: flex; align-items: center; gap: 0.6rem; font-family: var(--font-head); font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; }
+.route__days dt::before { content: ""; flex: none; width: 1.15rem; height: 1.15rem; border-radius: 4px; background: var(--aqua-deep); box-shadow: inset 0 0 0 1.5px var(--navy-soft); }
+.route__days div + div dt::before { background: repeating-linear-gradient(45deg, var(--aqua-deep) 0 3px, var(--white) 3px 7px); }
+.route__days dd { color: var(--navy-soft); line-height: 1.5; }
+.route__days strong { color: var(--navy); font-weight: 650; }
+.tech { display: grid; gap: 0.6rem; width: 100%; }
+.tech p { color: var(--navy-soft); }
+
+.route__map { align-self: stretch; display: flex; flex-direction: column; justify-content: center; background: var(--white); }
+.shmap { width: 100%; height: auto; }
+.route__caption { padding: 0 var(--gutter) 1rem 1.25rem; font-size: 0.9rem; color: var(--navy-soft); }
+
+/* The map's own drawing: a quiet grid, the five neighborhoods, white streets, the Parkway and the job dots. */
+.shmap { font-family: var(--font-body); }
+.shmap__bg { fill: var(--white); }
+.shmap__grid { fill: none; stroke: rgba(12, 43, 62, 0.06); stroke-width: 1; }
+.shmap__area--tue { fill: var(--aqua-deep); }
+.shmap__area--wed { fill: url(#sh-hatch); stroke: var(--aqua-deep); stroke-width: 2.5; }
+.shmap__hatch-bg { fill: var(--white); }
+.shmap__hatch { stroke: var(--aqua-deep); stroke-width: 6; }
+.shmap__street { fill: none; stroke: var(--white); stroke-width: 7; stroke-linecap: round; }
+.shmap__road { fill: none; stroke: var(--navy-soft); stroke-width: 26; }
+.shmap__road-name { fill: var(--white); font-size: 15px; font-weight: 650; letter-spacing: 0.03em; }
+.shmap__name, .shmap__day { paint-order: stroke; stroke: var(--white); stroke-width: 6px; stroke-linejoin: round; }
+.shmap__name { fill: var(--navy); font-family: var(--font-head); font-size: 21px; font-weight: 650; letter-spacing: -0.01em; }
+.shmap__day { fill: var(--navy-soft); font-size: 15px; font-weight: 650; }
+.shmap__pin circle { fill: var(--navy); stroke: var(--white); stroke-width: 3; }
+.shmap__pin text { fill: var(--white); font-family: var(--font-head); font-size: 17px; font-weight: 700; }
+.shmap__edge { fill: var(--navy-soft); font-size: 14px; font-weight: 600; }
+.shmap__office path { fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.shmap__office text { fill: var(--navy); font-size: 15px; font-weight: 700; }
+
+/* 3. Recent jobs ---------------------------------------------------------- */
+
+/* Five jobs edge to edge in white on the aqua band, each numbered as its dot on the map. */
+.sh-jobs { margin-top: clamp(2.75rem, 2rem + 2.5vw, 4.5rem); }
+.sh-jobs__title { margin-bottom: 1.1rem; }
+.sh-jobs__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--seam); counter-reset: job; }
+.sh-job { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem clamp(1.1rem, 0.8rem + 0.8vw, 1.6rem) 1.6rem; background: var(--white); counter-increment: job; }
+.sh-job:first-child { padding-left: var(--gutter); }
+.sh-job:last-child { padding-right: var(--gutter); }
+.sh-job::before {
+  content: counter(job);
+  display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: 0.3rem;
+  border-radius: 50%; background: var(--navy); color: var(--white);
+  font-family: var(--font-head); font-size: 1rem; font-weight: 700;
+}
+.sh-job__when { font-family: var(--font-head); font-size: 1rem; font-weight: 650; color: var(--pool); }
+.sh-job__street { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.sh-job p:not(.sh-job__when, .sh-job__price) { font-size: 0.97rem; line-height: 1.55; color: var(--navy-soft); }
+.sh-job__price { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 0.94rem; font-weight: 650; }
+
+/* 4. Pools and yards ------------------------------------------------------ */
+
+.yards__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+.yards__grid .bleed__photo img { min-height: 28rem; object-position: 58% 50%; }
+.yards__text { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; padding-block: 0.25rem; }
+.yards__text .lead { max-width: 38em; }
+/* The key facts in two columns, each label above its answer. */
+.yards__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; width: 100%; max-width: 46rem; }
+.yards__facts > div, .yards__facts > div:first-child, .yards__facts > div:last-child { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+
+/* What changes the work here: four short notes across the full width. */
+.yards__tips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2.75rem, 2rem + 2.5vw, 4.5rem); }
+.yards__tips li { display: grid; align-content: start; gap: 0.5rem; padding-top: 1.1rem; border-top: 4px solid var(--pool); }
+.yards__tips p { color: var(--navy-soft); }
+
+/* 5. A year in a pool ----------------------------------------------------- */
+
+/*
+  One column a month for the water temperature, from a zero baseline, in one color: thin columns
+  (no wider than 24px) with a rounded top. Only the coldest and the warmest month carry their
+  number; the others show theirs when you point at the month, and all twelve are in the table.
+*/
+.year { margin-top: clamp(3.25rem, 2.5rem + 3vw, 5.5rem); }
+.year__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: 0.75rem clamp(2rem, 5vw, 5.5rem); margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+.year__head p { max-width: 40em; color: var(--navy-soft); }
+
+.temps { --h: clamp(10rem, 6rem + 10vw, 16rem); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+.temps li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; height: calc(var(--h) + 4rem); cursor: default; }
+.temps__value { order: 1; margin-bottom: 0.35rem; font-family: var(--font-head); font-size: 0.92rem; font-weight: 650; white-space: nowrap; opacity: 0; }
+.temps__value--show, .temps li:hover .temps__value { opacity: 1; }
+.temps__bar { order: 2; width: min(24px, 62%); height: calc(var(--h) * var(--t) / 100); border-radius: 4px 4px 0 0; background: var(--pool); }
+.temps li:hover .temps__bar { background: var(--navy); }
+.temps__month { order: 3; width: 100%; padding-top: 0.55rem; border-top: 1px solid var(--line-strong); font-size: 0.9rem; text-align: center; color: var(--navy-soft); }
+
+/* The seasons under the months they cover. */
+.seasons { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin-top: 0.9rem; }
+.seasons li { grid-column: var(--from) / var(--to); padding: 0.55rem 0.75rem 0.6rem; border-left: 3px solid var(--water); background: var(--aqua); font-size: 0.92rem; line-height: 1.35; }
+.seasons strong { display: block; font-weight: 650; }
+
+.year__table { margin-top: 1.2rem; }
+.year__table summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; cursor: pointer; }
+.year__table table { width: 100%; margin-top: 0.5rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.year__table th, .year__table td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.year__table th:first-child { padding-left: 0; text-align: left; }
+.year__table thead th { font-weight: 600; color: var(--navy-soft); }
+
+/* 6. Reviews -------------------------------------------------------------- */
+
+/* Two reviews set large on the pool-blue band, split by a thin line. */
+.sh-reviews__more { margin-top: 1rem; }
+.sh-reviews__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-on-pool); }
+.sh-review { padding: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem) clamp(1.5rem, 4vw, 4rem) 0 0; background: transparent; }
+.sh-review + .sh-review { padding-left: clamp(1.5rem, 4vw, 4rem); padding-right: 0; border-left: 1px solid var(--line-on-pool); }
+.sh-review blockquote p { font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.85rem); line-height: 1.34; }
+
+/* 7. Services and nearby towns -------------------------------------------- */
+
+.asked__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--seam); }
+.asked__item { display: flex; flex-direction: column; background: var(--aqua); }
+.asked__photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--photo); }
+.asked__photo img { width: 100%; height: 100%; object-fit: cover; }
+.asked__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; padding: 1.3rem 1.4rem 1.5rem; }
+.asked__item:first-child .asked__body { padding-left: var(--gutter); }
+.asked__item:last-child .asked__body { padding-right: var(--gutter); }
+.asked__body > p:not(.asked__price) { color: var(--navy-soft); line-height: 1.5; }
+.asked__price { margin-top: auto; padding-top: 0.6rem; font-family: var(--font-head); font-size: 1.25rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; }
+.asked__item:hover .asked__body { background: var(--aqua-deep); }
+@media (prefers-reduced-motion: no-preference) {
+  .asked__body { transition: background-color var(--t-hover) ease; }
+}
+
+.nearby { margin-top: clamp(2.75rem, 2rem + 2.5vw, 4.5rem); }
+.nearby .h3 { margin-bottom: 1rem; }
+.nearby__towns { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nearby__all { margin-top: 1.1rem; }
+.nearby__all a { font-weight: 650; }
+
+/* 8. Questions ------------------------------------------------------------ */
+
+.sh-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: var(--gap) clamp(2.5rem, 7vw, 8rem); }
+.sh-faq__head { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+.sh-faq__head > p { color: var(--navy-soft); }
+.sh-faq__head a { color: var(--navy); font-weight: 650; }
+
+/* 9. Quote ---------------------------------------------------------------- */
+
+/* The form on the left; on the right the office photo runs to the screen edge, with the contact card stepping up over it. */
+.sh-quote__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: var(--gap) clamp(2rem, 5vw, 6rem); padding-left: var(--gutter); }
+.sh-quote__lead { max-width: 40em; margin: 1rem 0 2rem; color: var(--navy-soft); }
+.sh-quote__side { display: flex; flex-direction: column; }
+.sh-quote__office { position: relative; overflow: hidden; background: var(--photo); }
+.sh-quote__office img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 40% 50%; }
+.sh-quote__caption {
+  position: absolute; top: clamp(0.9rem, 1.5vw, 1.4rem); left: clamp(0.9rem, 1.5vw, 1.4rem); right: var(--gutter);
+  max-width: 22rem; padding: 0.7rem 1rem;
+  border-radius: var(--r-small); background: var(--white);
+  font-size: 0.92rem; line-height: 1.45;
+}
+.sh-quote__contact { position: relative; margin: -5.5rem var(--gutter) 0 clamp(1rem, 2.5vw, 2.5rem); }
+.field__note { font-size: 0.9rem; color: var(--navy-soft); }
+
+/* 10. Middle screens ------------------------------------------------------ */
+
+@media (max-width: 1199px) {
+  .sh-jobs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: var(--gutter); }
+  .sh-job, .sh-job:first-child, .sh-job:last-child { padding: 1.4rem 1.3rem 1.5rem; }
+
+  .yards__tips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nearby__towns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 999px) {
+  .route__grid { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .route__text { padding-inline: var(--gutter); }
+  .route__caption { padding-inline: var(--gutter); }
+
+  .yards__grid { grid-template-columns: minmax(0, 1fr); }
+  .yards__grid .bleed__photo img { min-height: 0; aspect-ratio: 16 / 9; }
+  .year__head { grid-template-columns: minmax(0, 1fr); }
+
+  .sh-reviews__grid { grid-template-columns: minmax(0, 1fr); }
+  .sh-review, .sh-review + .sh-review { padding: 1.75rem 0 1.5rem; border-left: 0; }
+  .sh-review + .sh-review { border-top: 1px solid var(--line-on-pool); }
+
+  .asked__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .asked__item:nth-child(odd) .asked__body { padding-left: var(--gutter); padding-right: 1.4rem; }
+  .asked__item:nth-child(even) .asked__body { padding-right: var(--gutter); padding-left: 1.4rem; }
+
+  .sh-faq { grid-template-columns: minmax(0, 1fr); }
+
+  .sh-quote__grid { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .sh-quote__main { padding-inline: var(--gutter); }
+  .sh-quote__side { margin-top: 1rem; }
+  .sh-quote__office img { aspect-ratio: 16 / 9; }
+  .sh-quote__contact { max-width: 30rem; margin: -4rem var(--gutter) 0; }
+}
+
+/* 11. Phones -------------------------------------------------------------- */
+
+@media (max-width: 699px) {
+  .area-hero .hero__poster img { object-position: 22% 50%; }
+
+  .route__days > div { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+
+  /* On a phone the map is drawn with larger words, so they stay readable at this size. */
+  .shmap__name { font-size: 28px; }
+  .shmap__day { font-size: 24px; }
+  .shmap__road { stroke-width: 34; }
+  .shmap__road-name { font-size: 21px; }
+  .shmap__pin circle { r: 22px; }
+  .shmap__pin text { font-size: 22px; transform: translateY(2px); transform-box: fill-box; }
+  .shmap__edge { display: none; }
+  .shmap__office text { font-size: 25px; }
+
+  .sh-jobs__list { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .sh-job, .sh-job:first-child, .sh-job:last-child { padding: 1.4rem var(--gutter) 1.5rem; }
+
+  .yards__facts { grid-template-columns: minmax(0, 1fr); }
+  .yards__tips { grid-template-columns: minmax(0, 1fr); }
+
+  .temps { --h: 9.5rem; }
+  .temps__value { font-size: 0.78rem; }
+  .temps__month { font-size: 0.74rem; }
+  .seasons { grid-template-columns: minmax(0, 1fr); }
+  .seasons li { grid-column: 1; }
+
+  .asked__list { grid-template-columns: minmax(0, 1fr); }
+  .asked__item .asked__body, .asked__item:nth-child(odd) .asked__body, .asked__item:nth-child(even) .asked__body { padding: 1.2rem var(--gutter) 1.4rem; }
+  .asked__photo { aspect-ratio: 16 / 9; }
+  .nearby__towns { grid-template-columns: minmax(0, 1fr); }
+
+  .sh-quote__office img { aspect-ratio: 4 / 3; }
+  .sh-quote__caption { position: static; max-width: none; border-radius: 0; background: var(--aqua); padding-inline: var(--gutter); }
+  .sh-quote__contact { margin: 1rem var(--gutter) 0; }
+}

@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Contact page. Loads after site.css, and holds only what this page needs.
+   The parts it shares with the other pages (header, buttons, cards, the
+   phone number, the hours table, the drawn text message, the form, the ZIP
+   check, the town links, the map labels, questions, footer, phone bar) are
+   all in site.css.
+
+   1. First screen     the details on white, the office photo to the edge
+   2. What happens after you get in touch
+   3. Quote form
+   4. Finding the office   the drawn street map
+   5. The area we cover
+   6. Something urgent
+   7. Questions
+   8. Middle screens   9. Phones
+   ========================================================================== */
+
+/* 1. First screen --------------------------------------------------------- */
+
+/*
+  The details on the left, inside the gutter, as text on white. The photo of the office fills the
+  right half and runs to the screen edge. The wave runs along the foot of both into the blue band.
+*/
+.reach {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  min-height: clamp(38rem, calc(100svh - var(--header-h)), 56rem);
+}
+.reach__text {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.1rem;
+  padding: clamp(2rem, 1rem + 3vw, 4rem) clamp(2rem, 4vw, 4.5rem) calc(var(--wave-h) + clamp(2.5rem, 1.5rem + 3vw, 4.5rem)) var(--gutter);
+}
+.reach__lead { max-width: 34em; font-size: 1.1em; line-height: 1.55; color: var(--navy-soft); }
+
+.reach__ways {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem clamp(1.5rem, 3vw, 2.75rem);
+  width: 100%; max-width: 44rem; margin-top: 0.5rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.reach__way { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
+.reach__label { font-family: var(--font-body); font-size: 0.92rem; font-weight: 600; color: var(--navy-soft); }
+.reach__email { font-weight: 650; font-size: 1.08rem; overflow-wrap: anywhere; }
+.reach__way address { line-height: 1.5; }
+.reach__find { font-size: 0.95rem; }
+.reach__find a { font-weight: 600; }
+.reach__hours { margin-top: 0.1rem; }
+.reach__hours th, .reach__hours td { padding-block: 0.4rem; }
+.reach__hours tr:first-child th, .reach__hours tr:first-child td { border-top: 0; padding-top: 0.1rem; }
+.reach__routes { font-size: 0.92rem; color: var(--navy-soft); }
+.reach__actions { margin-top: 0.6rem; }
+
+.reach__photo { position: relative; background: var(--photo); }
+.reach__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+
+/* 2. What happens after you get in touch ---------------------------------- */
+
+.next__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: start; gap: 2.5rem clamp(2rem, 5vw, 5.5rem); }
+.next__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3.5vw, 3.5rem); counter-reset: step; }
+.next__step { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.5rem 0 2.25rem; border-top: 1px solid var(--line-on-pool); counter-increment: step; }
+.next__step > p:not(.next__time) { max-width: 32em; color: var(--on-pool-soft); }
+/* The time each step takes, set large, after its number. */
+.next__time {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem;
+  font-family: var(--font-head); font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2.2rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.03em;
+}
+.next__time::before {
+  content: counter(step); flex: none; display: grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: 50%; background: var(--white); color: var(--pool);
+  font-size: 1rem; letter-spacing: 0;
+}
+
+/* The drawn text that books the first visit: a phone screen with the office's message and the customer's reply. */
+.next__msg { justify-self: center; }
+.next__bubble { padding-bottom: 0.8rem; }
+.next__bubble .msg__text { padding-top: 0.45rem; }
+.next__reply { display: flex; justify-content: flex-end; margin-top: 0.7rem; }
+.next__reply p { max-width: 80%; padding: 0.6rem 0.9rem; border-radius: 20px 20px 6px 20px; background: var(--pool); color: var(--white); font-size: 0.95rem; line-height: 1.42; }
+.next__msg-note { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.82rem; line-height: 1.4; color: var(--navy-soft); }
+
+/* 3. Quote form ----------------------------------------------------------- */
+
+.quote-ask__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: start; gap: 2.5rem clamp(2rem, 5vw, 6rem); }
+.quote-ask__lead { max-width: 40em; margin: 1rem 0 2rem; color: var(--navy-soft); }
+.quote-ask__side { display: grid; gap: 2rem; padding-top: clamp(0rem, 2rem + 4vw, 8.5rem); }
+.quote-ask__tips { display: grid; gap: 1rem; }
+.quote-ask__call { display: grid; gap: 0.4rem; }
+.quote-ask__call > p:last-child { margin-top: 0.4rem; color: var(--navy-soft); }
+.quote-ask__call a:not(.phone) { color: var(--navy); font-weight: 600; overflow-wrap: anywhere; }
+
+/* 4. Finding the office --------------------------------------------------- */
+
+/* The street map runs the full width of the band; the directions sit in a solid card over its left side. */
+.find__grid { display: grid; grid-template-columns: var(--gutter) minmax(0, 30rem) minmax(0, 1fr); align-items: center; }
+.find__map { grid-column: 1 / -1; grid-row: 1; overflow: hidden; }
+.find__card { grid-column: 2; grid-row: 1; z-index: 1; display: flex; flex-direction: column; gap: 1rem; }
+.find__card > p { color: var(--navy-soft); }
+.find__address { font-size: 1.08rem; font-weight: 600; line-height: 1.5; }
+
+/* The street sketch: white roads with soft edges on the aqua band, pale blocks, the business park, and Suite 6 in pool blue. */
+.street__blocks rect { fill: rgba(255, 255, 255, 0.5); }
+.street__lot { fill: rgba(255, 255, 255, 0.85); stroke: var(--aqua-deep); stroke-width: 2; }
+.street__edge { fill: none; stroke: rgba(12, 43, 62, 0.1); stroke-width: 38; }
+.street__edge--small { stroke-width: 24; }
+.street__road { fill: none; stroke: var(--white); stroke-width: 34; }
+.street__road--small { stroke-width: 20; }
+.street__stalls { fill: none; stroke: rgba(12, 43, 62, 0.22); stroke-width: 20; stroke-dasharray: 2 22; }
+.street__trees circle { fill: rgba(12, 43, 62, 0.09); }
+.street__buildings rect { fill: var(--aqua-deep); stroke: rgba(12, 43, 62, 0.22); stroke-width: 1.5; }
+.street__ours { fill: var(--pool); }
+.map .street__suites text { font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--navy-soft); stroke: none; }
+.map .street__ours-num { font-family: var(--font-head); font-size: 36px; font-weight: 650; text-anchor: middle; fill: var(--white); stroke: none; }
+.map .street__name--ours { font-family: var(--font-head); font-size: 25px; font-weight: 650; }
+.map .street__sub { font-size: 16px; font-weight: 600; fill: var(--navy-soft); }
+.map .street__street { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; fill: var(--navy-soft); }
+.street__in path, .street__north path { fill: var(--navy); }
+.map .street__north text { font-size: 17px; font-weight: 700; }
+
+/* 5. The area we cover ---------------------------------------------------- */
+
+.areas__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 2.5rem clamp(2rem, 5vw, 6rem); }
+.areas__text { display: flex; flex-direction: column; gap: 1.25rem; }
+.areas__text > p { max-width: 36em; color: var(--navy-soft); }
+.areas__list .towns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.areas__call { max-width: 44em; margin-top: 1.25rem; color: var(--navy-soft); }
+.areas__call a { color: var(--navy); font-weight: 600; }
+
+/* 6. Something urgent ----------------------------------------------------- */
+
+.urgent__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; gap: 2.5rem clamp(2rem, 6vw, 7rem); }
+.urgent__text { display: flex; flex-direction: column; gap: 1.1rem; max-width: 46rem; }
+.urgent__text > p:not(.lead) { color: var(--on-pool-soft); }
+.urgent .lead a { color: var(--white); font-weight: 650; white-space: nowrap; }
+.urgent__card { display: grid; gap: 1rem; }
+.urgent__steps { display: grid; gap: 0.9rem; counter-reset: step; }
+.urgent__steps li { position: relative; padding-left: 2.5rem; counter-increment: step; line-height: 1.5; }
+.urgent__steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  display: grid; place-items: center; width: 1.75rem; height: 1.75rem;
+  border-radius: 50%; background: var(--aqua-deep);
+  font-size: 0.9rem; font-weight: 700;
+}
+.urgent__911 { padding-top: 1rem; border-top: 1px solid var(--line); font-weight: 700; }
+
+/* 7. Questions ------------------------------------------------------------ */
+
+.contact-faq__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: var(--gap) clamp(2.5rem, 7vw, 8rem); }
+.contact-faq__head { display: flex; flex-direction: column; gap: 1rem; }
+.contact-faq__head p { color: var(--navy-soft); }
+.contact-faq__head a { color: var(--navy); font-weight: 600; }
+
+/* 8. Middle screens ------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  /* The details need the full width: the photo goes on top, the details below it. */
+  .reach { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .reach__photo { order: -1; height: clamp(15rem, 36vw, 26rem); }
+  .reach__text { padding: 1.75rem var(--gutter) calc(var(--wave-h) + 2.5rem); }
+
+  /* The map has no room beside the card: the card moves above it. */
+  .find__grid { grid-template-columns: minmax(0, 1fr); }
+  .find__card { grid-column: 1; grid-row: 1; max-width: 40rem; margin: 0 var(--gutter) 1.5rem; }
+  .find__map { grid-row: 2; }
+  .next__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+  .next__steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 999px) {
+  .quote-ask__grid, .areas__grid, .urgent__grid, .contact-faq__grid { grid-template-columns: minmax(0, 1fr); }
+  .quote-ask__side { padding-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+/* 9. Phones --------------------------------------------------------------- */
+
+@media (max-width: 699px) {
+  .reach__photo { height: clamp(11rem, 44vw, 14rem); }
+  .reach__text { gap: 0.9rem; padding-top: 1.25rem; }
+  .reach__lead { font-size: 1.02em; }
+  .reach__ways { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-top: 1.1rem; }
+  .reach__actions { width: 100%; }
+  .reach__actions .button { flex: 1 1 auto; }
+
+  .next__grid { grid-template-columns: minmax(0, 1fr); }
+  .next__msg { justify-self: start; }
+
+  .quote-ask__side { grid-template-columns: minmax(0, 1fr); }
+
+  /* The wide street map is shown larger on a phone and centered on the business park; the sides fall off the screen. */
+  .street { width: 172vw; max-width: none; margin-left: -76vw; }
+  .map .street__name--ours { font-size: 32px; }
+  .map .street__sub, .map .street__street { font-size: 20px; }
+
+  .areas__list .towns { grid-template-columns: minmax(0, 1fr); }
+}
